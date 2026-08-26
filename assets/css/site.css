@@ -1,0 +1,166 @@
+/* ---------------------------------------------------------------------------
+   laura-doval.com — scheme F
+   Palette taken from ri-slides-bc.tex.
+   Governing rule: blue is the moment of interaction, not standing decoration.
+   --------------------------------------------------------------------------- */
+
+:root{
+  --bg:#f6f4f0;
+  --blue:#0072B2;
+  --red:#B5595C;
+  --gray:#c8c8c8;
+  --darkgray:#646464;
+  --ink:#545454;
+  --rule:#e0ded8;
+  --mute:#8e8b85;
+  --faint:#a5a19a;
+  --page:1200px;
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+  --btn-border:#d8d4cc;
+  --btn-fg:var(--darkgray);
+  --btn-hover-bg:#DDE7EA;      /* blue!10!MyBackground — hover only */
+  --link:var(--blue);
+  --link-line:#a8cfe3;
+}
+
+*{box-sizing:border-box}
+.skip{position:absolute; left:-9999px; top:0; z-index:100; background:var(--bg);
+  color:var(--blue); border:1px solid var(--btn-border); border-radius:4px;
+  padding:10px 16px; font-size:13.5px; letter-spacing:.03em; text-decoration:none}
+.skip:focus{left:14px; top:14px}
+main:focus{outline:none}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--bg); color:var(--darkgray); font-family:var(--sans);
+  font-size:16.5px; line-height:1.72; -webkit-font-smoothing:antialiased}
+a{color:var(--link); text-decoration:underline; text-decoration-color:var(--link-line);
+  text-underline-offset:3px; text-decoration-thickness:1px}
+a:hover{color:var(--blue); text-decoration-color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue); outline-offset:3px; border-radius:2px}
+
+/* journal titles and arXiv refs keep the venue line's own voice */
+.pmeta a{color:var(--ink); text-decoration-color:#cbc7bf}
+.pmeta a:hover{color:var(--blue); text-decoration-color:var(--blue)}
+/* coauthor names: blue alone carries the link, no rule underneath */
+.pauth a{text-decoration:none}
+.pauth a:hover{text-decoration:underline; text-decoration-color:var(--blue)}
+
+/* nav */
+.nav{border-bottom:1px solid var(--rule); background:var(--bg); position:sticky; top:0; z-index:20}
+.nav-in{max-width:var(--page); margin:0 auto; padding:20px 26px; display:flex;
+  justify-content:space-between; align-items:baseline; gap:20px}
+.wordmark{font-size:12px; font-weight:500; letter-spacing:.17em; text-transform:uppercase;
+  color:var(--mute); text-decoration:none}
+.wordmark:hover{color:var(--blue)}
+.nav-links{display:flex; gap:30px}
+.nav-links a{padding:0 0 3px; font-size:13.5px; letter-spacing:.055em; color:var(--mute);
+  border-bottom:2px solid transparent; text-decoration:none}
+.nav-links a:hover{color:var(--blue)}
+.nav-links a.active{color:var(--ink); border-bottom-color:var(--red)}
+
+.wrap{max-width:var(--page); margin:0 auto; padding:0 26px}
+.view{padding:60px 0 110px}
+.slabel{font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:var(--darkgray);
+  font-weight:600; margin:0 0 22px; display:flex; align-items:center; gap:14px}
+.slabel::after{content:""; height:1px; background:var(--rule); flex:1}
+
+/* home */
+.hero{display:grid; grid-template-columns:1fr 232px; gap:56px; align-items:start}
+.hero h1{font-family:var(--serif); font-weight:400; font-size:45px; line-height:1.1;
+  color:var(--ink); margin:0 0 11px; letter-spacing:-.012em}
+.roles{font-size:14.5px; line-height:1.55; color:var(--mute); letter-spacing:.005em}
+.rule-y{width:44px; height:3px; background:var(--red); margin:19px 0 24px}
+.bio p{margin:0 0 15px; max-width:60ch}
+.bio p:last-child{margin-bottom:0}
+.photo{width:100%; aspect-ratio:4/5; border-radius:3px; background:var(--gray);
+  object-fit:cover; display:block}
+.hlinks{display:flex; flex-wrap:wrap; gap:9px; margin-top:26px}
+.btn{display:inline-block; background:none; color:var(--btn-fg);
+  border:1px solid var(--btn-border); border-radius:4px; text-decoration:none;
+  padding:5px 13px; font-family:var(--sans); font-size:12.5px; letter-spacing:.035em; cursor:pointer}
+.btn:hover{background:var(--btn-hover-bg); border-color:#BFD4DD; color:var(--blue); text-decoration:none}
+.home-lower{display:grid; grid-template-columns:1fr; gap:56px; margin-top:70px}
+.recent-item{padding:13px 0; border-bottom:1px solid var(--rule)}
+.recent-item:first-of-type{border-top:1px solid var(--rule)}
+.recent-title{font-family:var(--serif); font-size:18px; color:var(--ink); line-height:1.32;
+  text-decoration:none}
+.recent-title:hover{color:var(--blue); text-decoration:none}
+.recent-meta{font-size:13px; color:var(--mute); margin-top:3px}
+.more{margin-top:20px; font-size:13.5px; letter-spacing:.03em}
+
+/* research */
+.rhead{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap;
+  gap:24px; margin-bottom:34px}
+.rhead h2{font-family:var(--serif); font-weight:400; font-size:34px; color:var(--ink); margin:0}
+.filters{display:flex; flex-wrap:wrap; gap:7px}
+.fbtn{background:none; border:1px solid var(--rule); border-radius:4px; padding:5px 13px;
+  font-family:var(--sans); font-size:12.5px; letter-spacing:.03em; color:var(--darkgray); cursor:pointer}
+.fbtn:hover{border-color:var(--gray); color:var(--blue)}
+.fbtn.active{background:none; border-color:var(--red); color:var(--ink)}
+
+/* group: label pinned in the left margin, papers on the right */
+.group{display:grid; grid-template-columns:168px 1fr; column-gap:44px;
+  border-top:2px solid #c9c4ba; padding-top:16px; margin-bottom:60px}
+.group.hide{display:none}
+.glabel{position:sticky; top:88px; align-self:start; margin:0;
+  font-family:var(--sans); font-size:12px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--ink); font-weight:600; line-height:1.5}
+.gitems{min-width:0}
+
+.paper{padding:16px 0 22px; border-bottom:1px solid var(--rule)}
+.gitems > .paper:first-child{padding-top:0}
+.gitems > .paper:last-child{border-bottom:0}
+.paper.hide{display:none}
+
+/* title is the abstract toggle */
+.ptoggle{display:grid; grid-template-columns:17px 1fr; gap:0; width:100%; text-align:left;
+  background:none; border:0; padding:0; cursor:pointer; font-family:var(--serif)}
+.ptoggle .arw{font-family:var(--sans); font-size:11px; color:var(--gray); line-height:1.9;
+  transition:transform .18s, color .15s; transform-origin:5px 13px}
+.ptoggle:hover .arw{color:var(--blue)}
+.ptoggle.open .arw{transform:rotate(90deg); color:var(--blue)}
+.ptitle{font-family:var(--serif); font-size:20px; line-height:1.34; color:var(--ink); margin:0;
+  font-weight:400}
+.ptoggle:hover .ptitle{color:var(--blue)}
+.pstatic{display:grid; grid-template-columns:17px 1fr}
+.new{font-family:var(--sans); font-size:9.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--red); vertical-align:3px; margin-left:9px; font-weight:600}
+.pbody{padding-left:17px}
+.pauth{font-size:14px; color:var(--darkgray); display:inline}
+.pmeta{font-size:14px; color:var(--mute); display:inline}
+.pauth + .pmeta::before{content:"·"; color:#cbc7c0; margin:0 6px}
+.pmeta em{font-style:italic}
+.pmeta .sep{color:#cbc7c0; margin:0 6px}
+.pmeta .aux{font-style:italic; color:var(--faint)}
+.prow{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+.abs{display:none; background:none; border-left:2px solid #ded9d0; padding:2px 0 2px 16px;
+  margin-top:13px; font-size:14.5px; line-height:1.68; max-width:74ch}
+.abs.open{display:block}
+.bibwrap{display:none; margin-top:13px; max-width:74ch}
+.bibwrap.open{display:block}
+.bibwrap pre{border-left:2px solid #ded9d0; padding:2px 0 2px 16px; margin:0;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; line-height:1.6;
+  color:var(--ink); white-space:pre-wrap; word-break:break-word}
+.bibcopy{background:none; border:0; padding:0; margin:8px 0 0 18px; cursor:pointer;
+  font-family:var(--sans); font-size:11px; letter-spacing:.11em; text-transform:uppercase;
+  color:var(--faint)}
+.bibcopy:hover{color:var(--blue)}
+.bibcopy.done{color:var(--red)}
+
+/* teaching */
+#v-teaching .ptitle a{color:var(--ink); text-decoration:none}
+#v-teaching .ptitle a:hover{color:var(--blue)}
+
+@media (max-width:780px){
+  .hero{grid-template-columns:1fr; gap:34px}
+  .photo{max-width:210px}
+  .hero h1{font-size:36px}
+  .nav-in{flex-direction:column; align-items:flex-start; gap:14px}
+  .nav-links{gap:24px}
+  .view{padding:44px 0 80px}
+  .ptitle{font-size:18px}
+  .group{grid-template-columns:1fr; column-gap:0; padding-top:12px}
+  .glabel{position:static; margin-bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

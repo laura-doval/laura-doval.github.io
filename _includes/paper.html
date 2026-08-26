@@ -1,0 +1,102 @@
+{%- comment -%}
+  Renders one research entry. Expects: include.p (a block from _data/papers.yml)
+
+  Layout, per the build spec:
+    › Title                                        [new]
+      with A, B and C · Venue, vol, year, pages · aux note
+      [PDF] [Supplement] [Slides] [BibTeX]
+
+  A button only appears if its field exists in the data — no dead links.
+  The title is a toggle only when there is an abstract to reveal.
+{%- endcomment -%}
+
+{%- assign p = include.p -%}
+{%- assign themes = p.themes | join: " " -%}
+
+<article class="paper" data-t="{{ themes }}">
+
+  {%- capture title_html -%}
+    {{ p.title }}{% if p.new %}<span class="new">new</span>{% endif %}
+  {%- endcapture -%}
+
+  {%- if p.abstract -%}
+  <button class="ptoggle"><span class="arw">&rsaquo;</span><h3 class="ptitle">{{ title_html }}</h3></button>
+  {%- else -%}
+  <div class="pstatic"><span></span><h3 class="ptitle">{{ title_html }}</h3></div>
+  {%- endif -%}
+
+  <div class="pbody">
+
+    {%- if p.coauthors and p.coauthors.size > 0 -%}
+    <div class="pauth">with
+      {%- for key in p.coauthors -%}
+        {%- assign person = site.data.people[key] -%}
+        {%- if forloop.first == false -%}
+          {%- if forloop.last %} and {% else %}, {% endif -%}
+        {%- else -%}{{ " " }}{%- endif -%}
+        {%- if person.url -%}
+          <a href="{{ person.url }}">{{ person.name }}</a>
+        {%- else -%}
+          {{ person.name | default: key }}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+
+    {%- comment -%} Venue line: parts joined by a middle dot. {%- endcomment -%}
+    {%- assign parts = "" -%}
+
+    {%- if p.journal -%}
+      {%- capture chunk -%}
+        {%- if p.journal_url %}<a href="{{ p.journal_url }}"><em>{{ p.journal }}</em></a>{% else %}<em>{{ p.journal }}</em>{% endif -%}
+        {%- if p.detail %}, {{ p.detail }}{% endif -%}
+      {%- endcapture -%}
+      {%- assign parts = parts | append: "@@" | append: chunk -%}
+    {%- elsif p.venue -%}
+      {%- assign parts = parts | append: "@@" | append: p.venue -%}
+    {%- endif -%}
+
+    {%- if p.prize -%}
+      {%- capture chunk -%}<span class="aux">{{ p.prize }}</span>{%- endcapture -%}
+      {%- assign parts = parts | append: "@@" | append: chunk -%}
+    {%- endif -%}
+
+    {%- if p.ec -%}
+      {%- capture chunk -%}<span class="aux">extended abstract in {% if p.ec_url %}<a href="{{ p.ec_url }}">Proceedings of ACM EC &rsquo;{{ p.ec }}</a>{% else %}Proceedings of ACM EC &rsquo;{{ p.ec }}{% endif %}</span>{%- endcapture -%}
+      {%- assign parts = parts | append: "@@" | append: chunk -%}
+    {%- endif -%}
+
+    {%- assign plist = parts | remove_first: "@@" | split: "@@" -%}
+    {%- if plist.size > 0 -%}
+    <div class="pmeta">
+      {%- for chunk in plist -%}
+        {%- unless forloop.first %}<span class="sep">&middot;</span>{% endunless -%}
+        {{ chunk }}
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+
+    {%- if p.pdf or p.supplement or p.slides or p.bib -%}
+    <div class="prow">
+      {%- if p.pdf %}<a class="btn" href="{{ p.pdf }}">PDF</a>{% endif -%}
+      {%- if p.supplement %}<a class="btn" href="{{ p.supplement }}">Supplement</a>{% endif -%}
+      {%- for s in p.slides -%}
+        <a class="btn" href="{{ s }}">Slides{% if p.slides.size > 1 %} {{ forloop.index }}{% endif %}</a>
+      {%- endfor -%}
+      {%- if p.bib %}<button class="btn bibtoggle" type="button">BibTeX</button>{% endif -%}
+    </div>
+    {%- endif -%}
+
+    {%- if p.abstract -%}
+    <div class="abs">{{ p.abstract }}</div>
+    {%- endif -%}
+
+    {%- if p.bib -%}
+    <div class="bibwrap">
+      <pre>{{ p.bib | strip }}</pre>
+      <button class="bibcopy" type="button">Copy</button>
+    </div>
+    {%- endif -%}
+
+  </div>
+</article>

@@ -1,0 +1,90 @@
+# ---------------------------------------------------------------------------
+# people.yml — each coauthor's name and homepage, defined once.
+#
+# Referenced by key from papers.yml (coauthors: [skreta, ely]).
+# Skreta appears on five papers; her URL is typed here once.
+#
+# A name with no url renders as plain grey text; with a url it becomes a blue
+# link everywhere it appears. These are the only blue at rest on the page.
+# Taken from the research page of the Squarespace site.
+# ---------------------------------------------------------------------------
+
+smolin:
+  name: Alex Smolin
+  url: https://www.alexsmolin.com
+
+skreta:
+  name: Vasiliki Skreta
+  url: https://vskreta.wixsite.com/vskreta
+
+ely:
+  name: Jeffrey Ely
+  url: https://jeffely.com
+
+eilat:
+  name: Ran Eilat
+  url: https://raneilat.weebly.com
+
+scully:
+  name: Ziv Scully
+  url: https://ziv.codes
+
+echenique:
+  name: Federico Echenique
+  url: https://eml.berkeley.edu/~fechenique/
+
+khuang:
+  name: Kate Huang
+  url: https://wanyinghuang.com
+
+yxin:
+  name: Yi Xin
+  url: https://sites.google.com/site/yixinpage/
+
+tliu:
+  name: Tianhao Liu
+  url: https://sites.google.com/view/tianhaoliuecon/
+
+yzhou:
+  name: Yangfan Zhou
+  url: https://sites.google.com/view/yangfanzhou/
+
+buchholz:
+  name: Nicholas Buchholz
+  url: https://nbuchholz.scholar.princeton.edu
+
+kastl:
+  name: Jakub Kastl
+  url: http://www.princeton.edu/~jkastl/
+
+matejka:
+  name: Filip Matějka
+  url: http://home.cerge-ei.cz/matejka/
+
+salz:
+  name: Tobias Salz
+  url: https://economics.mit.edu/people/faculty/tobias-salz
+
+rlin:
+  name: Ranie Lin
+  url: https://ranielin.github.io
+
+calsamiglia:
+  name: Caterina Calsamiglia
+  url: https://sites.google.com/site/caterinacalsamiglia/
+
+robinsoncortes:
+  name: Alejandro Robinson-Cortés
+  url: https://www.robinson-cortes.com
+
+shum:
+  name: Matthew Shum
+  url: https://www.its.caltech.edu/~mshum/
+
+szentes:
+  name: Balázs Szentes
+  url: http://personal.hkubs.hku.hk/szentes/
+
+schenone:
+  name: Pablo Schenone
+  url: https://sites.google.com/site/pschenone/home

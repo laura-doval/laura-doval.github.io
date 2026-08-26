@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cold call</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23545454%22%2F%3E%3Cg%20stroke%3D%22%23f6f4f0%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cg%20id%3D%22a%22%3E%3Cpath%20d%3D%22M32%2032V10M32%2016l-6-6M32%2016l6-6M32%2024l-5-5M32%2024l5-5%22%2F%3E%3C%2Fg%3E%3Cuse%20href%3D%22%23a%22%20transform%3D%22rotate%2860%2032%2032%29%22%2F%3E%3Cuse%20href%3D%22%23a%22%20transform%3D%22rotate%28120%2032%2032%29%22%2F%3E%3Cuse%20href%3D%22%23a%22%20transform%3D%22rotate%28180%2032%2032%29%22%2F%3E%3Cuse%20href%3D%22%23a%22%20transform%3D%22rotate%28240%2032%2032%29%22%2F%3E%3Cuse%20href%3D%22%23a%22%20transform%3D%22rotate%28300%2032%2032%29%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4f0; --blue:#0072B2; --red:#B5595C; --ink:#545454;
+  --darkgray:#646464; --mute:#8e8b85; --faint:#a5a19a; --rule:#e0ded8;
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--darkgray); font-family:var(--sans);
+  font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased}
+.wrap{max-width:900px; margin:0 auto; padding:26px 22px 70px}
+
+.head{display:flex; align-items:center; gap:18px; margin-bottom:26px}
+.mark{width:clamp(52px,9vw,88px); height:clamp(52px,9vw,88px); flex:none; color:var(--ink)}
+.head h1{font-family:var(--serif); font-weight:400; font-size:clamp(28px,4.5vw,44px); color:var(--ink);
+  margin:0; letter-spacing:-.005em}
+
+.tabs{display:flex; gap:26px; border-bottom:1px solid var(--rule); margin-bottom:26px}
+.tabs button{background:none; border:0; padding:0 0 9px; cursor:pointer; font-family:var(--sans);
+  font-size:clamp(14px,1.8vw,18px); letter-spacing:.055em; color:var(--mute); border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink); border-bottom-color:var(--red)}
+
+.stage{border:1px solid var(--rule); border-radius:6px; padding:clamp(34px,5vw,60px) 24px; text-align:center;
+  background:#fbfaf8; margin-bottom:20px}
+.name{font-family:var(--serif); font-size:clamp(44px,11vw,132px); line-height:1.12; color:var(--ink);
+  min-height:1.12em; word-break:break-word}
+.name.empty{font-family:var(--sans); font-size:clamp(15px,2vw,20px); color:var(--faint); font-style:italic}
+.count{font-size:clamp(12px,1.5vw,16px); letter-spacing:.09em; text-transform:uppercase; color:var(--faint); margin-top:20px}
+
+.row{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+.btn{background:none; color:var(--darkgray); border:1px solid #d8d4cc; border-radius:4px;
+  padding:11px 24px; font-family:var(--sans); font-size:clamp(14px,1.7vw,18px); letter-spacing:.035em; cursor:pointer}
+.btn:hover{background:#DDE7EA; border-color:#BFD4DD; color:var(--blue)}
+.btn.primary{font-size:clamp(16px,2.1vw,22px); padding:14px 40px}
+.btn:disabled{opacity:.4; cursor:default; background:none; border-color:#d8d4cc; color:var(--darkgray)}
+
+details{margin-top:30px; border-top:1px solid var(--rule); padding-top:16px}
+summary{cursor:pointer; font-size:12px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--mute); font-weight:600; list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"› "; display:inline-block; transition:transform .18s}
+details[open] summary::before{transform:rotate(90deg)}
+textarea{width:100%; min-height:190px; margin-top:14px; padding:12px 14px; font-family:var(--sans);
+  font-size:14px; line-height:1.55; color:var(--ink); background:#fbfaf8;
+  border:1px solid var(--rule); border-radius:4px; resize:vertical}
+textarea:focus{outline:2px solid var(--blue); outline-offset:1px}
+.hint{font-size:12.5px; color:var(--faint); margin-top:10px}
+.called{margin-top:16px; font-size:13.5px; color:var(--mute); line-height:1.75}
+.called b{font-weight:500; letter-spacing:.09em; text-transform:uppercase; font-size:11px;
+  color:var(--faint); display:block; margin-bottom:3px}
+.warn{background:#F6ECEC; border-left:2px solid var(--red); padding:10px 14px; border-radius:3px;
+  font-size:13px; margin-bottom:18px; display:none}
+.warn.on{display:block}
+@media (max-width:520px){ .wrap{padding:18px 16px 60px} }
+details{max-width:640px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="warn" id="warn">This browser is blocking local storage, so the roster will be lost when you close the tab.</div>
+
+  <div class="head">
+    <svg class="mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g fill="currentColor">
+        <path d="M50 9C28 9 10 20.5 6.5 35.5c-2 8.5 2 16 9.5 17.5 7.5 1.5 13.5-3 15.5-11 1.5-6 2.5-9.5 5-11.5C39.5 27.5 44 26.5 50 26.5s10.5 1 13.5 4c2.5 2 3.5 5.5 5 11.5 2 8 8 12.5 15.5 11 7.5-1.5 11.5-9 9.5-17.5C90 20.5 72 9 50 9z"/>
+        <path d="M33 38h34c2.5 0 4.5 1.5 5 4l6 27c.8 4-2 7.5-6 7.5H28c-4 0-6.8-3.5-6-7.5l6-27c.5-2.5 2.5-4 5-4z"/>
+        <circle cx="50" cy="64" r="26"/>
+      </g>
+      <g stroke="var(--bg)" stroke-width="2.7" stroke-linecap="round" fill="none">
+        <g id="cc-arm">
+          <path d="M50 64V43M50 51l-5-5M50 51l5-5M50 58l-4-4M50 58l4-4"/>
+        </g>
+        <use href="#cc-arm" transform="rotate(60 50 64)"/>
+        <use href="#cc-arm" transform="rotate(120 50 64)"/>
+        <use href="#cc-arm" transform="rotate(180 50 64)"/>
+        <use href="#cc-arm" transform="rotate(240 50 64)"/>
+        <use href="#cc-arm" transform="rotate(300 50 64)"/>
+      </g>
+    </svg>
+    <h1>Cold call</h1>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="on" data-s="1">Section 1</button>
+    <button data-s="2">Section 2</button>
+  </div>
+
+  <div class="stage">
+    <div class="name empty" id="name">Add your roster below, then draw.</div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div class="row">
+    <button class="btn primary" id="draw">Draw</button>
+    <button class="btn" id="undo">Undo</button>
+    <button class="btn" id="reset">Reset round</button>
+  </div>
+
+  <details id="rosterBox">
+    <summary>Roster</summary>
+    <textarea id="roster" placeholder="One name per line" spellcheck="false"></textarea>
+    <div class="hint">Saved in this browser only — never uploaded, never in the site's code.</div>
+    <div class="row" style="justify-content:flex-start; margin-top:12px">
+      <button class="btn" id="mklink">Copy bookmark link</button>
+    </div>
+    <div class="hint" id="linkNote">Bookmark that link and the roster travels with it — no re-pasting on a
+      new device, and nothing is lost if the browser clears its storage. The roster rides in the part of
+      the URL that browsers never send to any server, and it's cleared from the address bar the moment
+      the page loads.</div>
+    <div class="called" id="called"></div>
+  </details>
+
+</div>
+
+<script>
+(function(){
+  var mem = {}, ok = true;
+  try { localStorage.setItem('__t','1'); localStorage.removeItem('__t'); }
+  catch(e){ ok = false; document.getElementById('warn').classList.add('on'); }
+
+  function load(k, d){
+    try { return ok ? JSON.parse(localStorage.getItem(k)) ?? d : (mem[k] ?? d); }
+    catch(e){ return d; }
+  }
+  function save(k, v){
+    try { ok ? localStorage.setItem(k, JSON.stringify(v)) : (mem[k] = v); } catch(e){ mem[k] = v; }
+  }
+
+  var sec = 1;
+  var $ = function(id){ return document.getElementById(id); };
+  var K = function(what){ return 'cc:' + sec + ':' + what; };
+
+  // --- roster carried in the URL fragment (never sent to any server) ---
+  function enc(obj){
+    var bytes = new TextEncoder().encode(JSON.stringify(obj)), bin = '';
+    bytes.forEach(function(b){ bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function dec(s){
+    s = s.replace(/-/g,'+').replace(/_/g,'/');
+    var bin = atob(s), bytes = new Uint8Array(bin.length);
+    for (var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  (function fromHash(){
+    var m = /[#&]r=([^&]+)/.exec(location.hash);
+    if (!m) return;
+    try {
+      var r = dec(m[1]);
+      ['1','2'].forEach(function(s){ if (r[s] != null) save('cc:'+s+':roster', r[s]); });
+    } catch(e){}
+    // clear it from the address bar straight away — it must not be readable when projecting
+    history.replaceState(null, '', location.pathname + location.search);
+  })();
+
+  function names(){
+    return load(K('roster'), '').split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+  }
+  function done(){ return load(K('done'), []); }
+
+  function render(){
+    var all = names(), d = done(), left = all.length - d.length;
+    $('roster').value = load(K('roster'), '');
+    $('count').textContent = all.length ? left + ' of ' + all.length + ' left this round' : '';
+    $('draw').disabled = left <= 0;
+    $('undo').disabled = d.length === 0;
+
+    var last = load(K('last'), null);
+    if (last) { $('name').textContent = last; $('name').classList.remove('empty'); }
+    else {
+      $('name').classList.add('empty');
+      $('name').textContent = all.length
+        ? (left ? 'Ready.' : 'Everyone has been called — reset the round.')
+        : 'Add your roster below, then draw.';
+    }
+    $('called').innerHTML = d.length ? '<b>Called this round</b>' + d.join(' · ') : '';
+  }
+
+  $('draw').addEventListener('click', function(){
+    var d = done(), pool = names().filter(function(n){ return d.indexOf(n) === -1; });
+    if (!pool.length) return;
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    d.push(pick); save(K('done'), d); save(K('last'), pick); render();
+  });
+
+  $('undo').addEventListener('click', function(){
+    var d = done(); d.pop();
+    save(K('done'), d); save(K('last'), d.length ? d[d.length-1] : null); render();
+  });
+
+  $('reset').addEventListener('click', function(){
+    if (done().length && !confirm('Start a new round? This clears who has been called.')) return;
+    save(K('done'), []); save(K('last'), null); render();
+  });
+
+  $('roster').addEventListener('input', function(e){
+    save(K('roster'), e.target.value);
+    var all = names(), d = done().filter(function(n){ return all.indexOf(n) !== -1; });
+    save(K('done'), d); render();
+  });
+
+  $('mklink').addEventListener('click', function(){
+    var url = location.origin + location.pathname + '#r=' +
+              enc({ '1': load('cc:1:roster',''), '2': load('cc:2:roster','') });
+    var note = $('linkNote'), original = note.textContent;
+    function flash(msg){ note.textContent = msg; setTimeout(function(){ note.textContent = original; }, 4000); }
+    if (navigator.clipboard && location.protocol !== 'file:') {
+      navigator.clipboard.writeText(url).then(
+        function(){ flash('Copied. Paste it into your address bar and bookmark the page.'); },
+        function(){ window.prompt('Copy this link, then bookmark it:', url); });
+    } else {
+      window.prompt('Copy this link, then bookmark it:', url);
+    }
+  });
+
+  $('tabs').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    sec = +b.dataset.s;
+    [].forEach.call($('tabs').children, function(x){ x.classList.toggle('on', x === b); });
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

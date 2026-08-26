@@ -1,0 +1,755 @@
+# ---------------------------------------------------------------------------
+# papers.yml — the whole research listing lives here.
+#
+# To add a paper: copy any block below, change the fields, save, push.
+# Nothing else needs editing. Order within a group is the order shown.
+#
+# FIELDS
+#   title        required
+#   group        wp | pub | ch          (working paper / publication / chapter)
+#   themes       any of: market, mech, info   — drives the filter buttons
+#   new          true  -> small red "new" flag beside the title
+#   featured     true  -> appears in "Recent work" on the home page (first 3)
+#   coauthors    list of keys from _data/people.yml. Omit for solo papers.
+#   journal      italic journal name
+#   journal_url  makes the journal name the link to the published version
+#   detail       what follows the journal: "93, 2025, 929-958"
+#   venue        free text, used instead of journal (working papers)
+#   short_venue  overrides the venue line on the home page only
+#   arxiv        arXiv id. Not displayed; feeds the eprint field in the BibTeX.
+#   prize        dim italic note on the venue line
+#   ec           ACM EC year, e.g. "23" -> "extended abstract in Proc. ACM EC '23"
+#   ec_url       link for the above
+#   pdf / supplement / slides   URLs. A button appears only if the field exists.
+#                slides takes a list; two entries render as "Slides 1 / Slides 2".
+#   bib          BibTeX entry. Button appears only if present.
+#   abstract     shown when the title is clicked. No abstract -> the title is
+#                plain text with no chevron, rather than a toggle that opens
+#                an empty panel.
+# ---------------------------------------------------------------------------
+
+
+# ============================== WORKING PAPERS =============================
+
+- title: Calibrated Mechanism Design
+  group: wp
+  themes: [mech, info]
+  new: true
+  featured: true
+  coauthors: [smolin]
+  venue: "R&amp;R, <em>American Economic Review</em> · February 2026"
+  short_venue: "R&amp;R, <em>American Economic Review</em>"
+  arxiv: 2512.17858
+  ec: "26"
+  pdf: https://www.dropbox.com/scl/fi/dbucfzy2mhu954vo1spmn/calibrated-mechanism-design.pdf?rlkey=4atd3hai9v6o32meyv36uchvs&e=1&dl=0
+  slides:
+    - /files/slides/cmd-slides-ucsb.pdf
+  abstract: >
+    We study mechanism design when a designer repeatedly uses a fixed mechanism
+    to interact with strategic agents who learn from observing their allocations.
+    We introduce a static framework, calibrated mechanism design, requiring
+    mechanisms to remain incentive compatible given the information they reveal
+    about an underlying state through repeated use. In single-agent settings, we
+    prove implementable outcomes correspond to two-stage mechanisms: the designer
+    discloses information about the state, then commits to a state-independent
+    allocation rule. This yields a tractable procedure to characterize calibrated
+    mechanisms, combining information design and mechanism design. In private
+    values environments, full transparency is optimal and correlation-based
+    surplus extraction fails. We provide a microfoundation by showing calibrated
+    mechanisms characterize exactly what is implementable when an infinitely
+    patient agent repeatedly interacts with the same mechanism.
+  bib: |
+    @unpublished{doval2026calibrated,
+      author        = {Doval, Laura and Smolin, Alex},
+      title         = {Calibrated Mechanism Design},
+      year          = {2026},
+      month         = {2},
+      eprint        = {2512.17858},
+      archivePrefix = {arXiv},
+      primaryClass  = {econ.TH},
+      note          = {Revise and resubmit, American Economic Review.
+                       Extended abstract in Proceedings of the 27th ACM
+                       Conference on Economics and Computation}
+    }
+
+- title: Local Hedging Approximately Solves Pandora's Box Problems with Nonobligatory Inspection
+  group: wp
+  themes: [market]
+  coauthors: [scully]
+  venue: R&amp;R, <em>Operations Research</em>
+  arxiv: 2410.19011
+  pdf: https://arxiv.org/pdf/2410.19011
+  abstract: >
+    We consider search problems with nonobligatory inspection and single-item or
+    combinatorial selection. A decision maker is presented with a number of items,
+    each of which contains an unknown price, and can pay an inspection cost to
+    observe the item's price before selecting it. Under single-item selection, the
+    decision maker must select one item; under combinatorial selection, the
+    decision maker must select a set of items that satisfies certain constraints.
+    In our nonobligatory inspection setting, the decision maker can select items
+    without first inspecting them. It is well known that search with nonobligatory
+    inspection is harder than the well-studied obligatory inspection case, for
+    which the optimal policy for single-item selection (Weitzman, 1979) and
+    approximation algorithms for combinatorial selection (Singla, 2018) are known.
+    We introduce a technique, local hedging, for constructing policies with good
+    approximation ratios in the nonobligatory inspection setting.
+  bib: |
+    @misc{scully2024local,
+      author        = {Scully, Ziv and Doval, Laura},
+      title         = {Local Hedging Approximately Solves {P}andora's Box Problems with Nonobligatory Inspection},
+      year          = {2024},
+      eprint        = {2410.19011},
+      archivePrefix = {arXiv},
+      primaryClass  = {cs.GT},
+      note          = {Revise and resubmit, Operations Research}
+    }
+
+- title: "Measuring the Value of Places: A Geographic Decomposition of the Value of Time"
+  group: wp
+  themes: [market]
+  featured: true
+  coauthors: [buchholz, kastl, rlin, salz]
+  venue: "R&amp;R, <em>JPE: Micro</em> · June 2025"
+  short_venue: "R&amp;R, <em>JPE: Micro</em>"
+  pdf: /files/papers/vpvot07_22_25.pdf
+  abstract: >
+    This paper develops a framework that decomposes estimates of consumers' value
+    of time (VOT) from transportation settings into location-specific activity
+    values. We show that when consumers choose between faster, more expensive
+    options and slower, cheaper alternatives, they reveal information about how
+    they value their time spent at both origin and destination locations. We
+    illustrate our framework using recent VOT estimates from the Prague taxi
+    market. These estimates significantly correlate with travel flows between
+    locations, suggesting these measures capture meaningful information about
+    location preferences. We estimate location-specific activity values and show
+    they are positively correlated with real estate prices, demonstrating a link
+    between these short-run measures of value and the long-run values implied by
+    property markets. Furthermore, a variance decomposition shows that almost 80%
+    of activity value variation is explained by individual differences rather than
+    location-specific factors. We demonstrate the usefulness of measuring activity
+    values through two applications examining optimal congestion pricing and
+    highway procurement policy, where accounting for heterogeneity in these values
+    can improve the pricing of time and congestion externalities.
+  bib: |
+    @unpublished{buchholz2025measuring,
+      author = {Buchholz, Nicholas and Doval, Laura and Kastl, Jakub and Lin, Ranie and Salz, Tobias},
+      title  = {Measuring the Value of Places: A Geographic Decomposition of the Value of Time},
+      year   = {2025},
+      month  = {7},
+      note   = {Revise and resubmit, Journal of Political Economy: Microeconomics}
+    }
+
+- title: Social Learning in Lung Transplant Decision
+  group: wp
+  themes: [market]
+  coauthors: [echenique, khuang, yxin]
+  venue: October 2024
+  arxiv: 2411.10584
+  pdf: https://arxiv.org/pdf/2411.10584
+  abstract: >
+    We study the allocation of deceased-donor lungs to patients in need of a
+    transplant. Patients make sequential decisions in an order dictated by a
+    priority policy. Using data from a prominent Organ Procurement Organization in
+    the United States, we provide reduced-form evidence of social learning: because
+    patients accept or reject organs in sequence, their decisions exhibit herding
+    behavior, often rejecting an organ that would otherwise be accepted. We develop
+    and estimate a structural model to quantify the impact of various policy
+    proposals and informational regimes. Our results show that blinding patients to
+    their position in the sequence — thereby eliminating social learning — boosts
+    organ allocation but reduces average utility per patient. In contrast,
+    prioritizing patients by their likelihood of acceptance exacerbates social
+    learning, leading to fewer organ allocations. Nevertheless, it raises utility
+    per accepted organ and expedites the allocation process.
+  bib: |
+    @misc{doval2024social,
+      author        = {Doval, Laura and Echenique, Federico and Huang, Wanying and Xin, Yi},
+      title         = {Social Learning in Lung Transplant Decision},
+      year          = {2024},
+      eprint        = {2411.10584},
+      archivePrefix = {arXiv},
+      primaryClass  = {econ.GN}
+    }
+
+- title: Revealed Information
+  group: wp
+  themes: [info]
+  coauthors: [eilat, tliu, yzhou]
+  venue: October 2024, revised June 2025
+  arxiv: 2411.13293
+  pdf: https://www.dropbox.com/scl/fi/0ewp06nfanzlxyhpg2pgs/revealed-information.pdf?rlkey=conoz38fz5sd1lqjep06wy5wm&dl=0
+  abstract: >
+    An analyst observes the frequency with which a decision maker (DM) takes
+    actions, but not the frequency conditional on payoff-relevant states. We ask
+    when the analyst can rationalize the DM's choices as if the DM first learns
+    something about the state before acting. We provide a support-function
+    characterization of the triples of utility functions, prior beliefs, and
+    (marginal) distributions over actions such that the DM's action distribution is
+    consistent with information given the DM's prior and utility function.
+    Assumptions on the cardinality of the state space and the utility function
+    allow us to refine this characterization, obtaining a sharp system of finitely
+    many inequalities the utility function, prior, and action distribution must
+    satisfy. We apply our characterization to study comparative statics and to
+    identify conditions under which a single information structure rationalizes
+    choices across multiple decision problems.
+  bib: |
+    @misc{doval2024revealed,
+      author        = {Doval, Laura and Eilat, Ran and Liu, Tianhao and Zhou, Yangfan},
+      title         = {Revealed Information},
+      year          = {2024},
+      eprint        = {2411.13293},
+      archivePrefix = {arXiv},
+      primaryClass  = {econ.TH}
+    }
+
+- title: "Managing Congestion in Two-Sided Platforms: The Case of Online Rentals"
+  group: wp
+  themes: [market]
+  coauthors: [calsamiglia, robinsoncortes, shum]
+  venue: August 2023
+  arxiv: 2308.14703
+  pdf: https://arxiv.org/pdf/2308.14703
+  abstract: >
+    Thick two-sided matching platforms, such as the room-rental market, face the
+    challenge of showing relevant objects to users to reduce search costs. Many
+    platforms use ranking algorithms to determine the order in which alternatives
+    are shown to users. Ranking algorithms may depend on simple criteria, such as
+    how long a listing has been on the platform, or incorporate more sophisticated
+    aspects, such as personalized inferences about users' preferences. Using rich
+    data on a room rental platform, we show how ranking algorithms can be a source
+    of unnecessary congestion, especially when the ranking is invariant across
+    users. Invariant rankings induce users to view, click, and request the same
+    rooms in the platform we study, greatly limiting the number of matches it
+    creates. We estimate preferences and simulate counterfactuals under different
+    ranking algorithms varying the degree of user personalization and variation
+    across users. In our case, increased personalization raises both user match
+    utility and congestion, which leads to a trade-off. We find that the current
+    outcome is inefficient as it lies below the possibility frontier, and propose
+    alternatives that improve upon it.
+  bib: |
+    @misc{calsamiglia2023managing,
+      author        = {Calsamiglia, Caterina and Doval, Laura and Robinson-Cort{\'e}s, Alejandro and Shum, Matthew},
+      title         = {Managing Congestion in Two-Sided Platforms: The Case of Online Rentals},
+      year          = {2023},
+      eprint        = {2308.14703},
+      archivePrefix = {arXiv},
+      primaryClass  = {econ.GN}
+    }
+
+- title: Bayes Rule Where Possible
+  group: wp
+  themes: [info]
+  coauthors: [ely]
+  venue: January 2020
+  pdf: https://www.dropbox.com/scl/fi/2drheamicp28lv3n7fvrp/brwp.pdf?rlkey=2g4c5qgm9hnvu4ho0v4ucycrs&e=1&dl=0
+  bib: |
+    @unpublished{doval2020bayes,
+      author = {Doval, Laura and Ely, Jeffrey C.},
+      title  = {Bayes Rule Where Possible},
+      year   = {2020},
+      month  = {1}
+    }
+  # abstract:  <- paste once
+
+- title: "Platform Design in Ride Hail: An Empirical Investigation"
+  group: wp
+  themes: [market]
+  coauthors: [buchholz, kastl, matejka, salz]
+  venue: in progress
+  # abstract:  <- paste once
+
+
+# ================================ PUBLICATIONS =============================
+
+- title: "Personalized Pricing and the Value of Time: Evidence from Auctioned Cab Rides"
+  group: pub
+  themes: [market]
+  featured: true
+  coauthors: [buchholz, kastl, matejka, salz]
+  journal: Econometrica
+  journal_url: https://doi.org/10.3982/ECTA18838
+  detail: 93, 2025, 929–958
+  short_venue: <em>Econometrica</em>, 2025
+  pdf: /files/papers/vot02_21_24.pdf
+  abstract: >
+    We recover valuations of time using detailed data from a large ride-hail
+    platform, where drivers bid on trips and consumers choose between a set of
+    rides with different prices and wait times. Leveraging a consumer panel, we
+    estimate demand as a function of both prices and wait times and use the
+    resulting estimates to recover heterogeneity in the value of time across
+    consumers. We study the welfare implications of personalized pricing and its
+    effect on the platform, drivers, and consumers. Taking into account drivers'
+    optimal reaction to the platform's pricing policy, personalized pricing lowers
+    consumer surplus by 2.5% and increases overall surplus by 5.2%. Like the
+    platform, drivers benefit from personalized pricing. ETA-based pricing — where
+    different prices are set for various wait times and where extensive use of
+    consumer data is not required — can capture a significant portion of the
+    profits garnered from personalized pricing, while simultaneously benefiting
+    consumers.
+  bib: |
+    @article{buchholz2025personalized,
+      author  = {Buchholz, Nicholas and Doval, Laura and Kastl, Jakub and Mat{\v e}jka, Filip and Salz, Tobias},
+      title   = {Personalized Pricing and the Value of Time: Evidence from Auctioned Cab Rides},
+      journal = {Econometrica},
+      volume  = {93},
+      number  = {3},
+      year    = {2025},
+      pages   = {929--958},
+      doi     = {10.3982/ECTA18838}
+    }
+
+- title: On the Efficiency of Queueing in Dynamic Matching Markets
+  group: pub
+  themes: [market]
+  coauthors: [szentes]
+  journal: Games and Economic Behavior
+  journal_url: https://doi.org/10.1016/j.geb.2024.11.019
+  detail: 150, 2025, 106–130
+  pdf: https://www.dropbox.com/scl/fi/1aahykomyh6dimrsdnryz/queueing-public.pdf?rlkey=auczl4q0aau0nobeanq8v3bgs&e=1&dl=0
+  bib: |
+    @article{doval2025queueing,
+      author  = {Doval, Laura and Szentes, Bal{\'a}zs},
+      title   = {On the Efficiency of Queueing in Dynamic Matching Markets},
+      journal = {Games and Economic Behavior},
+      volume  = {150},
+      year    = {2025},
+      pages   = {106--130},
+      doi     = {10.1016/j.geb.2024.11.019}
+    }
+  abstract: >
+    We study a two-sided dynamic matching market where agents arrive randomly.
+    An arriving agent is immediately matched if agents are waiting on the
+    other side. Otherwise, the agent decides whether to exit the market or
+    join a queue to wait for a match. Waiting is costly: agents discount the
+    future and incur costs while they wait. We characterize the equilibrium
+    and socially optimal queue sizes under first-come, first-served. Depending
+    on the model parameters, equilibrium queues can be shorter or longer than
+    efficiency would require them to be. Indeed, socially optimal queues may
+    be unbounded, even if equilibrium queues are not. By contrast, when agents
+    only incur flow costs while they wait, equilibrium queues are typically
+    longer than socially optimal ones.
+
+- title: Consistent Conjectures in Dynamic Matching Markets
+  group: pub
+  themes: [market]
+  coauthors: [schenone]
+  journal: Mathematical Social Sciences
+  journal_url: https://www.sciencedirect.com/science/article/pii/S0165489624000933
+  detail: 132, 2024, 114–127
+  pdf: https://www.dropbox.com/scl/fi/o7sht11dbzvnufrj37ud8/ccdmm-public.pdf?rlkey=zzxete3g4lo3x3tx51dgi28cd&e=2&dl=0
+  slides:
+    - https://www.dropbox.com/scl/fi/h2es68js6ihz7wkfra89t/ccdmm-slides-04.06.25.pdf?rlkey=bdl3crzd8qwagaqjbb5mieude&dl=0
+  bib: |
+    @article{doval2024consistent,
+      author  = {Doval, Laura and Schenone, Pablo},
+      title   = {Consistent Conjectures in Dynamic Matching Markets},
+      journal = {Mathematical Social Sciences},
+      volume  = {132},
+      year    = {2024},
+      pages   = {114--127}
+    }
+  abstract: >
+    We provide a framework to study stability notions for two-sided dynamic
+    matching markets in which matching is one-to-one and irreversible. The
+    framework gives center stage to the set of matchings an agent anticipates
+    would ensue should they remain unmatched, which we refer to as the agent's
+    conjectures. A collection of conjectures, together with a pairwise
+    stability and individual rationality requirement given the conjectures,
+    defines a solution concept for the economy. We identify a sufficient
+    condition — consistency — for a family of conjectures to lead to a
+    nonempty solution (cf. Hafalir, 2008). As an application, we introduce two
+    families of consistent conjectures and their corresponding solution
+    concepts: continuation-value-respecting dynamic stability, and the
+    extension to dynamic markets of the solution concept in Hafalir (2008).
+
+- title: "Mechanism Design with Limited Commitment: Markovian Environments"
+  group: pub
+  themes: [mech, info]
+  coauthors: [skreta]
+  journal: European Economic Review
+  journal_url: https://doi.org/10.1016/j.euroecorev.2024.104777
+  detail: 167, 2024, 104777
+  pdf: https://www.dropbox.com/scl/fi/agtekn4ewns1g1snqnne9/markov-public.pdf?rlkey=p0xdziodjr2h2x2ot15rjkags&e=1&dl=0
+  bib: |
+    @article{doval2024markovian,
+      author  = {Doval, Laura and Skreta, Vasiliki},
+      title   = {Mechanism Design with Limited Commitment: Markovian Environments},
+      journal = {European Economic Review},
+      volume  = {167},
+      year    = {2024},
+      pages   = {104777},
+      doi     = {10.1016/j.euroecorev.2024.104777}
+    }
+  abstract: >
+    We provide a revelation principle for a class of single-agent dynamic
+    mechanism design settings in which the agent's private information evolves
+    stochastically over time and the designer can only commit to short-term
+    mechanisms. We restrict attention to Markov environments, in which (i) the
+    agent's type in period t+1 depends only on her period-t type and the
+    period-t allocation, (ii) the designer's and the agent's payoffs are
+    time-separable, and (iii) their period-t payoffs depend only on the
+    period-t type and the period-t allocation. We show all equilibrium payoffs
+    can be attained with the designer using flow direct Blackwell mechanisms,
+    which consist of a mapping from the agent's current type report to
+    posterior beliefs about the current type, and a mapping from these beliefs
+    to allocations.
+
+- title: Persuasion and Welfare
+  group: pub
+  themes: [info]
+  coauthors: [smolin]
+  journal: Journal of Political Economy
+  journal_url: https://doi.org/10.1086/729067
+  detail: 132, 2024, 2451–2487
+  pdf: /files/papers/pwrevisionfinal.pdf
+  slides:
+    - /files/slides/ip-slides.pdf
+  abstract: >
+    Information policies such as scores, ratings, and recommendations are
+    increasingly shaping society's choices in high-stakes domains. We provide a
+    framework to study the welfare implications of information policies on a
+    population of heterogeneous individuals. We define and characterize the Bayes
+    welfare set, consisting of the population's utility profiles that are feasible
+    under some information policy. The Pareto frontier of this set can be recovered
+    by a series of standard Bayesian persuasion problems, in which a utilitarian
+    planner takes the role of the information designer. We provide necessary and
+    sufficient conditions under which an information policy exists that Pareto
+    dominates the no-information policy. We illustrate our results with
+    applications to data leakage, price discrimination, and credit ratings.
+  bib: |
+    @article{doval2024persuasion,
+      author  = {Doval, Laura and Smolin, Alex},
+      title   = {Persuasion and Welfare},
+      journal = {Journal of Political Economy},
+      volume  = {132},
+      number  = {7},
+      year    = {2024},
+      pages   = {2451--2487},
+      doi     = {10.1086/729067}
+    }
+
+- title: Optimal Mechanism for the Sale of a Durable Good
+  group: pub
+  themes: [mech, info]
+  coauthors: [skreta]
+  journal: Theoretical Economics
+  journal_url: https://doi.org/10.3982/TE4485
+  detail: 19, 2024, 865–915
+  pdf: https://www.dropbox.com/scl/fi/ixlsfmlzccneuwgcf6l5a/sdg-public.pdf?rlkey=44o32ha2abjzl9zeibmbpqu4f&e=1&dl=0
+  bib: |
+    @article{doval2024optimal,
+      author  = {Doval, Laura and Skreta, Vasiliki},
+      title   = {Optimal Mechanism for the Sale of a Durable Good},
+      journal = {Theoretical Economics},
+      volume  = {19},
+      number  = {2},
+      year    = {2024},
+      pages   = {865--915},
+      doi     = {10.3982/TE4485}
+    }
+  abstract: >
+    A buyer wishes to purchase a durable good from a seller who in each period
+    chooses a mechanism under limited commitment. The buyer's value is binary
+    and fully persistent. We show that posted prices implement all equilibrium
+    outcomes of an infinite-horizon, mechanism-selection game. Despite being
+    able to choose mechanisms, the seller can do no better and no worse than
+    if he chose prices in each period, so that he is subject to Coase's
+    conjecture. Our analysis marries insights from information and mechanism
+    design with those from the literature on durable goods.
+
+- title: Purchase History and Product Personalization
+  group: pub
+  themes: [mech, info]
+  coauthors: [skreta]
+  journal: RAND Journal of Economics
+  journal_url: https://onlinelibrary.wiley.com/doi/10.1111/1756-2171.70007
+  detail: 57, 2026, 78–102
+  ec: "23"
+  ec_url: https://dl.acm.org/doi/10.1145/3580507.3597683
+  pdf: https://www.dropbox.com/scl/fi/lntfvy4lbxllvf3lniuku/product-line-design.pdf?rlkey=5j8zgka6r45r1c86lfg56ia5z&e=1&dl=0
+  slides:
+    - /files/slides/mr-toic-12_11_22.pdf
+  bib: |
+    @article{doval2026purchase,
+      author  = {Doval, Laura and Skreta, Vasiliki},
+      title   = {Purchase History and Product Personalization},
+      journal = {The RAND Journal of Economics},
+      volume  = {57},
+      number  = {1},
+      year    = {2026},
+      pages   = {78--102},
+      doi     = {10.1111/1756-2171.70007},
+      note    = {Extended abstract in Proceedings of the 24th ACM Conference on Economics and Computation}
+    }
+  abstract: >
+    Product personalization opens the door to price discrimination. A rich
+    product line allows firms to better tailor products to consumers' tastes,
+    but the mere choice of a product carries valuable information about
+    consumers that can be leveraged for price discrimination. We study this
+    trade-off in an upstream-downstream model, where a consumer buys a good of
+    variable quality upstream, followed by an indivisible good downstream. The
+    downstream firm's use of the consumer's purchase history for price
+    discrimination introduces a novel distortion: the upstream firm offers a
+    subset of the products that it would offer if, instead, it could jointly
+    design its product line and downstream pricing. By controlling the degree
+    of product personalization the upstream firm curbs ratcheting forces that
+    result from the consumer facing downstream price discrimination.
+
+- title: The Core of Bayesian Persuasion
+  group: pub
+  themes: [info]
+  coauthors: [eilat]
+  ec: "24"
+  ec_url: https://dl.acm.org/doi/10.1145/3670865.3673571
+  pdf: https://arxiv.org/pdf/2307.13849
+  bib: |
+    @inproceedings{doval2024core,
+      author    = {Doval, Laura and Eilat, Ran},
+      title     = {The Core of {B}ayesian Persuasion},
+      booktitle = {Proceedings of the 25th ACM Conference on Economics and Computation},
+      year      = {2024},
+      doi       = {10.1145/3670865.3673571}
+    }
+  abstract: >
+    An analyst observes the frequency with which a decision maker (henceforth,
+    DM) takes actions, but not the frequency with which she takes actions
+    conditional on a payoff relevant state. In this setting, we characterize
+    the information structures that rationalize the marginal distribution over
+    actions as the result of the DM first observing the information
+    structure's realization and then choosing actions optimally. Our main
+    result identifies a core condition that must be satisfied between the
+    marginal action distribution and the distribution over the DM's posterior
+    beliefs for the information structure to rationalize the DM's choices.
+
+- title: Constrained Information Design
+  group: pub
+  themes: [mech, info]
+  coauthors: [skreta]
+  journal: Mathematics of Operations Research
+  journal_url: https://doi.org/10.1287/moor.2022.1346
+  detail: 49, 2024, 78–106
+  pdf: https://www.dropbox.com/scl/fi/swwdtnkd12g0awj20cdrl/constrained-information-design.pdf?rlkey=r8zoztxfh7efdn0twz6xi4wju&e=1&dl=0
+  supplement: https://www.dropbox.com/scl/fi/2ijq77rmy74qd9j4s1gsh/cid-supplement.pdf?rlkey=mt4joecvqkfvlxre8subryzoy&e=1&dl=0
+  bib: |
+    @article{doval2024constrained,
+      author  = {Doval, Laura and Skreta, Vasiliki},
+      title   = {Constrained Information Design},
+      journal = {Mathematics of Operations Research},
+      volume  = {49},
+      number  = {1},
+      year    = {2024},
+      pages   = {78--106},
+      doi     = {10.1287/moor.2022.1346}
+    }
+  abstract: >
+    We provide tools to analyze information design problems subject to
+    constraints. We do so by extending an insight by Le Treust and Tomala to
+    the case of multiple inequality and equality constraints. Namely, that an
+    information design problem subject to constraints can be represented as an
+    unconstrained information design problem with additional states, one for
+    each constraint. Thus, without loss of generality, optimal solutions
+    induce as many posteriors as the number of states and constraints. We
+    provide results that refine this upper bound. Furthermore, we provide
+    conditions under which there is no duality gap in constrained information
+    design, thus validating a Lagrangian approach. We illustrate our results
+    with applications to mechanism design with limited commitment and
+    persuasion of a privately informed receiver.
+
+- title: Mechanism Design with Limited Commitment
+  group: pub
+  themes: [mech, info]
+  coauthors: [skreta]
+  journal: Econometrica
+  journal_url: https://doi.org/10.3982/ECTA16846
+  detail: 90, 2022, 1463–1500
+  prize: Arrow Prize, Econometric Society
+  pdf: https://www.dropbox.com/scl/fi/50i0zxxi39czi1zbe55w4/rplc-round-2.pdf?rlkey=e5utdfqeb5585vtvg6j3bwz6x&e=1&dl=0
+  supplement: https://www.dropbox.com/scl/fi/npc0e0dpvtp4lgmrhmp78/rplc-online-appendix.pdf?rlkey=mxj3wk459nrhuovrwc7rl95kc&e=1&dl=0
+  slides:
+    - /files/slides/rplc-gerzensee-2_0.pdf
+  bib: |
+    @article{doval2022mechanism,
+      author  = {Doval, Laura and Skreta, Vasiliki},
+      title   = {Mechanism Design with Limited Commitment},
+      journal = {Econometrica},
+      volume  = {90},
+      number  = {4},
+      year    = {2022},
+      pages   = {1463--1500},
+      doi     = {10.3982/ECTA16846}
+    }
+  abstract: >
+    We develop a tool akin to the revelation principle for dynamic
+    mechanism-selection games in which the designer can only commit to
+    short-term mechanisms. We identify a canonical class of mechanisms rich
+    enough to replicate the outcomes of any equilibrium in a
+    mechanism-selection game between an uninformed designer and a privately
+    informed agent. A cornerstone of our methodology is the idea that a
+    mechanism should encode not only the rules that determine the allocation,
+    but also the information the designer obtains from the interaction with
+    the agent. Therefore, how much the designer learns, which is the key
+    tension in design with limited commitment, becomes an explicit part of the
+    design. Our result simplifies the search for the designer-optimal outcome
+    by reducing the agent's behavior to a series of participation,
+    truthtelling, and Bayes' plausibility constraints the mechanisms must
+    satisfy.
+
+- title: Dynamically Stable Matching
+  group: pub
+  themes: [market]
+  journal: Theoretical Economics
+  journal_url: https://doi.org/10.3982/TE4187
+  detail: 17, 2022, 687–724
+  pdf: https://econtheory.org/ojs/index.php/te/article/viewFile/4187/33808/982
+  prize: Best Paper Prize
+  slides:
+    - /files/slides/dsm-slides.pdf
+  bib: |
+    @article{doval2022dynamically,
+      author  = {Doval, Laura},
+      title   = {Dynamically Stable Matching},
+      journal = {Theoretical Economics},
+      volume  = {17},
+      number  = {2},
+      year    = {2022},
+      pages   = {687--724},
+      doi     = {10.3982/TE4187}
+    }
+  abstract: >
+    I introduce a stability notion, dynamic stability, for two-sided dynamic
+    matching markets where (i) matching opportunities arrive over time, (ii)
+    matching is one-to-one, and (iii) matching is irreversible. The definition
+    addresses two conceptual issues. First, since not all agents are available
+    to match at the same time, one must establish which agents are allowed to
+    form blocking pairs. Second, dynamic matching markets exhibit a form of
+    externality that is not present in static markets: an agent's payoff from
+    remaining unmatched cannot be defined independently of what other
+    contemporaneous agents' outcomes are. Dynamically stable matchings always
+    exist. Dynamic stability is a necessary condition to ensure timely
+    participation in the economy by ensuring that agents do not strategically
+    delay the time at which they are available to match.
+
+- title: Sequential Information Design
+  group: pub
+  themes: [info]
+  coauthors: [ely]
+  journal: Econometrica
+  journal_url: https://doi.org/10.3982/ECTA17260
+  detail: 88, 2020, 2575–2608
+  pdf: https://www.dropbox.com/scl/fi/43qqihn27ag259wjmh4cy/sequential-information-design.pdf?rlkey=qdxmverd3nw2k180arpkkweqs&dl=0
+  supplement: https://www.dropbox.com/scl/fi/zc5l7jmj1ejqqrq5gpzy2/sidam.pdf?rlkey=ifq451t9fx97i0bc29reg64yl&e=1&dl=0
+  slides:
+    - /files/slides/sidparisworkshop.pdf
+    - /files/slides/sidcontributiongame.pdf
+  bib: |
+    @article{doval2020sequential,
+      author  = {Doval, Laura and Ely, Jeffrey C.},
+      title   = {Sequential Information Design},
+      journal = {Econometrica},
+      volume  = {88},
+      year    = {2020},
+      pages   = {2575--2608},
+      doi     = {10.3982/ECTA17260}
+    }
+  abstract: >
+    We study games of incomplete information as both the information structure
+    and the extensive form vary. An analyst may know the payoff-relevant data
+    but not the players' private information, nor the extensive form that
+    governs their play. Alternatively, a designer may be able to build a
+    mechanism from these ingredients. We characterize all outcomes that can
+    arise in an equilibrium of some extensive form with some information
+    structure. We show how to specialize our main concept to capture the
+    additional restrictions implied by extensive-form refinements.
+
+- title: Whether or Not to Open Pandora's Box
+  group: pub
+  themes: [market]
+  journal: Journal of Economic Theory
+  journal_url: https://www.sciencedirect.com/science/article/pii/S0022053118300073
+  detail: 175, 2018, 127–158
+  pdf: https://www.dropbox.com/scl/fi/ps91ulkkf5z5bmr9nd9sd/pb_site.pdf?rlkey=824j0wtzw22wy7pgvm3y3lbm1&e=1&dl=0
+  supplement: https://www.dropbox.com/scl/fi/z6o1hkmp729iz6d0gpddc/PB_supp_rev2.pdf?rlkey=ipljwu3cjpxna4ar3qkd7kp0s&e=1&dl=0
+  slides:
+    - /files/slides/pb_slides_cmi.pdf
+  bib: |
+    @article{doval2018whether,
+      author  = {Doval, Laura},
+      title   = {Whether or Not to Open {P}andora's Box},
+      journal = {Journal of Economic Theory},
+      volume  = {175},
+      year    = {2018},
+      pages   = {127--158}
+    }
+  abstract: >
+    I study a single-agent sequential search problem as in Weitzman (1979).
+    Contrary to Weitzman, conditional on stopping, the agent may take any
+    uninspected box without first inspecting its contents. This introduces a
+    new trade-off. By taking a box without inspection, the agent saves on its
+    inspection costs. However, by inspecting it, he may discover that its
+    contents are lower than he anticipated. I identify sufficient conditions
+    on the parameters of the environment under which I characterize the
+    optimal policy. Both the order in which boxes are inspected and the
+    stopping rule may differ from that in Weitzman's model. Moreover, I
+    provide additional results that partially characterize the optimal policy
+    when these conditions fail.
+
+
+# ====================== CHAPTERS AND INVITED PIECES ========================
+
+- title: Dynamic Matching
+  group: ch
+  themes: [market]
+  journal: Handbook of the Economics of Matching
+  journal_url: https://www.sciencedirect.com/science/chapter/handbook/abs/pii/S294983762500006X
+  detail: vol. 2, 2025
+  pdf: /files/papers/chapter05_31_25.pdf
+  abstract: >
+    This chapter surveys the literature on dynamic matching markets, both its
+    study of specific market institutions and the allocations they can implement,
+    and that of reduced-form solution concepts, which identify self-enforcing
+    allocations from primitive payoff structures. The abundance of applications
+    witnesses the importance of this rising literature: kidney exchange, adoption,
+    public housing, the allocation of cadaveric organs, labor, marriage, and even
+    school choice and college admissions are all examples of and motivations for
+    the frameworks discussed in the chapter.
+  bib: |
+    @incollection{doval2025dynamic,
+      author    = {Doval, Laura},
+      title     = {Dynamic Matching},
+      booktitle = {Handbook of the Economics of Matching},
+      editor    = {Che, Yeon-Koo and Chiappori, Pierre-Andr{\'e} and Salani{\'e}, Bernard},
+      volume    = {2},
+      year      = {2025}
+    }
+
+- title: The Welfare Impact of Recommendation Algorithms
+  group: ch
+  themes: [info]
+  coauthors: [smolin]
+  journal: ACM SIGecom Exchanges
+  detail: 22, 2025, 56–65
+  journal_url: https://sigecom.org/exchanges/volume_22/2/issue.pdf#page=58
+  pdf: https://sigecom.org/exchanges/volume_22/2/issue.pdf#page=58
+  bib: |
+    @article{doval2025welfare,
+      author  = {Doval, Laura and Smolin, Alex},
+      title   = {The Welfare Impact of Recommendation Algorithms},
+      journal = {ACM SIGecom Exchanges},
+      volume  = {22},
+      year    = {2025},
+      pages   = {56--65}
+    }
+  abstract: >
+    In this letter, we summarize our recent work on the welfare impact of
+    recommendation algorithms and propose questions for further study. We
+    model recommendation algorithms as an information structure, which shapes
+    how a third party takes actions that affect the welfare of different
+    individuals in a population. Each recommendation algorithm thus induces a
+    welfare profile, describing the expected payoffs of different individuals
+    when the third party takes actions following the algorithm. Our framework
+    allows us to characterize and compute the set of all such profiles, which
+    we dub the Bayes welfare set. The Bayes welfare set allows us to reduce
+    society's choice of an algorithm to the choice of a Bayes welfare profile.
+    Our framework complements that of the algorithmic fairness literature,
+    which remains agnostic about the population's payoffs, focusing instead on
+    statistical properties of algorithms, such as accuracy, parity, or
+    fairness.

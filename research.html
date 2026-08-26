@@ -1,0 +1,101 @@
+---
+layout: default
+nav: research
+title: Research
+permalink: /research/
+description: >-
+  Research by Laura Doval on mechanism design, information design, and market
+  design, including working papers, publications, and slides.
+groups:
+  - key: wp
+    label: Working papers
+  - key: pub
+    label: Publications
+  - key: ch
+    label: Chapters and invited pieces
+---
+
+<section class="view" id="v-research">
+  <div class="rhead">
+    <h2>Research</h2>
+    <div class="filters">
+      <button class="fbtn active" data-f="all">All</button>
+      <button class="fbtn" data-f="market">Market design</button>
+      <button class="fbtn" data-f="mech">Mechanism design</button>
+      <button class="fbtn" data-f="info">Information design</button>
+    </div>
+  </div>
+
+  {% for g in page.groups %}
+  <section class="group" data-g="{{ g.key }}">
+    <h2 class="glabel">{{ g.label }}</h2>
+    <div class="gitems">
+      {% assign entries = site.data.papers | where: "group", g.key %}
+      {% for p in entries %}{% include paper.html p=p %}{% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</section>
+
+<script>
+(function(){
+  document.querySelectorAll('#v-research .ptoggle').forEach(function(btn){
+    var panel = btn.parentElement.querySelector('.abs');
+    if (!panel) return;
+    btn.setAttribute('aria-expanded','false');
+    btn.addEventListener('click', function(){
+      var open = panel.classList.toggle('open');
+      btn.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  document.querySelectorAll('#v-research .bibtoggle').forEach(function(btn){
+    var panel = btn.closest('.pbody').querySelector('.bibwrap');
+    if (!panel) return;
+    btn.setAttribute('aria-expanded','false');
+    btn.addEventListener('click', function(){
+      var open = panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  document.querySelectorAll('#v-research .bibcopy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pre = btn.parentElement.querySelector('pre');
+      if (!pre) return;
+      var done = function(){
+        btn.textContent = 'Copied';
+        btn.classList.add('done');
+        setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pre.textContent).then(done, function(){});
+      } else {
+        var r = document.createRange(); r.selectNodeContents(pre);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        try { document.execCommand('copy'); done(); } catch(e){}
+      }
+    });
+  });
+
+  function syncGroups(){
+    document.querySelectorAll('#v-research .group').forEach(function(g){
+      var vis = g.querySelectorAll('.paper:not(.hide)').length;
+      g.classList.toggle('hide', vis === 0);
+    });
+  }
+  document.querySelectorAll('.fbtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.fbtn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.dataset.f;
+      document.querySelectorAll('#v-research .paper').forEach(function(p){
+        p.classList.toggle('hide', f !== 'all' && !(p.dataset.t || '').split(' ').includes(f));
+      });
+      syncGroups();
+    });
+  });
+  syncGroups();
+})();
+</script>

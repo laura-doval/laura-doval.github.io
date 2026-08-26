@@ -1,0 +1,20 @@
+# ---------------------------------------------------------------------------
+# teaching.yml — one block per course. Order shown is order listed.
+# syllabus: the title links to this. Omit it and the title stays plain text.
+# ---------------------------------------------------------------------------
+
+- title: IO Topics
+  meta: Columbia, ECONGR6251 · graduate
+  syllabus: /files/syllabi/syllabus.pdf
+
+- title: Foundations of Social Sciences
+  meta: Caltech, SS205a · graduate
+  syllabus: /files/syllabi/ss205a_syllabus.pdf
+
+- title: Dynamic Mechanism Design
+  meta: Caltech, SS211a · graduate
+  syllabus: /files/syllabi/ss211a.pdf
+
+- title: Market Design
+  meta: Caltech, EC 131a · undergraduate
+  syllabus: /files/syllabi/ec131syllabus.pdf

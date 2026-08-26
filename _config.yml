@@ -1,0 +1,27 @@
+title: Laura Doval
+description: >-
+  Laura Doval is the Chong Khoon Lin Professor of Business in the Economics
+  Division at Columbia Business School, working in game theory, mechanism
+  design, and market design.
+url: "https://laura-doval.com"
+
+# The title lines shown under your name on the home page. Add or remove
+# lines here; they stack in order.
+roles:
+  - Chong Khoon Lin Professor of Business
+  - Economics Division, Columbia Business School
+
+# Edit these in one place; they feed the buttons on the home page.
+email: laura.doval@columbia.edu
+cv: https://www.dropbox.com/s/r8936j7pbd6ly52/doval-vita.pdf?dl=0
+scholar: https://scholar.google.com/citations?hl=en&user=LTqdSeYAAAAJ
+
+exclude:
+  - README.md
+  - DEPLOY-GUIDE.md
+  - BUILD_NOTES.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+
+# no theme, no plugins — plain Liquid over _data
