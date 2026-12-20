@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{%- if page.nav == 'home' -%}
+{%- if page.url == '/' -%}
   {%- assign page_title = site.title -%}
 {%- else -%}
   {%- assign page_title = page.title | append: " — " | append: site.title -%}
@@ -39,9 +39,9 @@
   <div class="nav-in">
     <a class="wordmark" href="{{ '/' | relative_url }}">Laura Doval</a>
     <div class="nav-links">
-      <a href="{{ '/' | relative_url }}"{% if page.nav == 'home' %} class="active"{% endif %}>Home</a>
-      <a href="{{ '/research/' | relative_url }}"{% if page.nav == 'research' %} class="active"{% endif %}>Research</a>
+      <a href="{{ '/' | relative_url }}"{% if page.nav == 'research' %} class="active"{% endif %}>Research</a>
       <a href="{{ '/teaching/' | relative_url }}"{% if page.nav == 'teaching' %} class="active"{% endif %}>Teaching</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.nav == 'about' %} class="active"{% endif %}>About</a>
     </div>
   </div>
 </nav>

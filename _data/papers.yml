@@ -34,14 +34,13 @@
 - title: Calibrated Mechanism Design
   group: wp
   themes: [mech, info]
-  new: true
   featured: true
   coauthors: [smolin]
   venue: "R&amp;R, <em>American Economic Review</em> · February 2026"
   short_venue: "R&amp;R, <em>American Economic Review</em>"
   arxiv: 2512.17858
   ec: "26"
-  pdf: https://www.dropbox.com/scl/fi/dbucfzy2mhu954vo1spmn/calibrated-mechanism-design.pdf?rlkey=4atd3hai9v6o32meyv36uchvs&e=1&dl=0
+  pdf: https://www.dropbox.com/scl/fi/dbucfzy2mhu954vo1spmn/calibrated-mechanism-design.pdf?rlkey=4atd3hai9v6o32meyv36uchvs&raw=1
   slides:
     - /files/slides/cmd-slides-ucsb.pdf
   abstract: >
@@ -111,7 +110,7 @@
   coauthors: [buchholz, kastl, rlin, salz]
   venue: "R&amp;R, <em>JPE: Micro</em> · June 2025"
   short_venue: "R&amp;R, <em>JPE: Micro</em>"
-  pdf: /files/papers/vpvot07_22_25.pdf
+  pdf: /files/papers/vp-vot-07.22.25.pdf
   abstract: >
     This paper develops a framework that decomposes estimates of consumers' value
     of time (VOT) from transportation settings into location-specific activity
@@ -176,7 +175,7 @@
   coauthors: [eilat, tliu, yzhou]
   venue: October 2024, revised June 2025
   arxiv: 2411.13293
-  pdf: https://www.dropbox.com/scl/fi/0ewp06nfanzlxyhpg2pgs/revealed-information.pdf?rlkey=conoz38fz5sd1lqjep06wy5wm&dl=0
+  pdf: https://www.dropbox.com/scl/fi/0ewp06nfanzlxyhpg2pgs/revealed-information.pdf?rlkey=conoz38fz5sd1lqjep06wy5wm&raw=1
   abstract: >
     An analyst observes the frequency with which a decision maker (DM) takes
     actions, but not the frequency conditional on payoff-relevant states. We ask
@@ -240,7 +239,7 @@
   themes: [info]
   coauthors: [ely]
   venue: January 2020
-  pdf: https://www.dropbox.com/scl/fi/2drheamicp28lv3n7fvrp/brwp.pdf?rlkey=2g4c5qgm9hnvu4ho0v4ucycrs&e=1&dl=0
+  pdf: https://www.dropbox.com/scl/fi/2drheamicp28lv3n7fvrp/brwp.pdf?rlkey=2g4c5qgm9hnvu4ho0v4ucycrs&raw=1
   bib: |
     @unpublished{doval2020bayes,
       author = {Doval, Laura and Ely, Jeffrey C.},
@@ -248,13 +247,6 @@
       year   = {2020},
       month  = {1}
     }
-  # abstract:  <- paste once
-
-- title: "Platform Design in Ride Hail: An Empirical Investigation"
-  group: wp
-  themes: [market]
-  coauthors: [buchholz, kastl, matejka, salz]
-  venue: in progress
   # abstract:  <- paste once
 
 
@@ -269,7 +261,7 @@
   journal_url: https://doi.org/10.3982/ECTA18838
   detail: 93, 2025, 929–958
   short_venue: <em>Econometrica</em>, 2025
-  pdf: /files/papers/vot02_21_24.pdf
+  pdf: /files/papers/vot-02.21.24.pdf
   abstract: >
     We recover valuations of time using detailed data from a large ride-hail
     platform, where drivers bid on trips and consumers choose between a set of
@@ -304,7 +296,7 @@
   journal: Games and Economic Behavior
   journal_url: https://doi.org/10.1016/j.geb.2024.11.019
   detail: 150, 2025, 106–130
-  pdf: https://www.dropbox.com/scl/fi/1aahykomyh6dimrsdnryz/queueing-public.pdf?rlkey=auczl4q0aau0nobeanq8v3bgs&e=1&dl=0
+  pdf: https://www.dropbox.com/scl/fi/1aahykomyh6dimrsdnryz/queueing-public.pdf?rlkey=auczl4q0aau0nobeanq8v3bgs&raw=1
   bib: |
     @article{doval2025queueing,
       author  = {Doval, Laura and Szentes, Bal{\'a}zs},
@@ -335,9 +327,9 @@
   journal: Mathematical Social Sciences
   journal_url: https://www.sciencedirect.com/science/article/pii/S0165489624000933
   detail: 132, 2024, 114–127
-  pdf: https://www.dropbox.com/scl/fi/o7sht11dbzvnufrj37ud8/ccdmm-public.pdf?rlkey=zzxete3g4lo3x3tx51dgi28cd&e=2&dl=0
+  pdf: https://www.dropbox.com/scl/fi/o7sht11dbzvnufrj37ud8/ccdmm-public.pdf?rlkey=zzxete3g4lo3x3tx51dgi28cd&raw=1
   slides:
-    - https://www.dropbox.com/scl/fi/h2es68js6ihz7wkfra89t/ccdmm-slides-04.06.25.pdf?rlkey=bdl3crzd8qwagaqjbb5mieude&dl=0
+    - https://www.dropbox.com/scl/fi/h2es68js6ihz7wkfra89t/ccdmm-slides-04.06.25.pdf?rlkey=bdl3crzd8qwagaqjbb5mieude&raw=1
   bib: |
     @article{doval2024consistent,
       author  = {Doval, Laura and Schenone, Pablo},
@@ -368,7 +360,7 @@
   journal: European Economic Review
   journal_url: https://doi.org/10.1016/j.euroecorev.2024.104777
   detail: 167, 2024, 104777
-  pdf: https://www.dropbox.com/scl/fi/agtekn4ewns1g1snqnne9/markov-public.pdf?rlkey=p0xdziodjr2h2x2ot15rjkags&e=1&dl=0
+  pdf: https://www.dropbox.com/scl/fi/agtekn4ewns1g1snqnne9/markov-public.pdf?rlkey=p0xdziodjr2h2x2ot15rjkags&raw=1
   bib: |
     @article{doval2024markovian,
       author  = {Doval, Laura and Skreta, Vasiliki},
@@ -400,7 +392,7 @@
   journal: Journal of Political Economy
   journal_url: https://doi.org/10.1086/729067
   detail: 132, 2024, 2451–2487
-  pdf: /files/papers/pwrevisionfinal.pdf
+  pdf: /files/papers/pw-revision-final.pdf
   slides:
     - /files/slides/ip-slides.pdf
   abstract: >
@@ -429,12 +421,12 @@
 
 - title: Optimal Mechanism for the Sale of a Durable Good
   group: pub
-  themes: [mech, info]
+  themes: [market, mech, info]
   coauthors: [skreta]
   journal: Theoretical Economics
   journal_url: https://doi.org/10.3982/TE4485
   detail: 19, 2024, 865–915
-  pdf: https://www.dropbox.com/scl/fi/ixlsfmlzccneuwgcf6l5a/sdg-public.pdf?rlkey=44o32ha2abjzl9zeibmbpqu4f&e=1&dl=0
+  pdf: https://www.dropbox.com/scl/fi/ixlsfmlzccneuwgcf6l5a/sdg-public.pdf?rlkey=44o32ha2abjzl9zeibmbpqu4f&raw=1
   bib: |
     @article{doval2024optimal,
       author  = {Doval, Laura and Skreta, Vasiliki},
@@ -458,16 +450,16 @@
 
 - title: Purchase History and Product Personalization
   group: pub
-  themes: [mech, info]
+  themes: [market, mech, info]
   coauthors: [skreta]
   journal: RAND Journal of Economics
   journal_url: https://onlinelibrary.wiley.com/doi/10.1111/1756-2171.70007
   detail: 57, 2026, 78–102
   ec: "23"
   ec_url: https://dl.acm.org/doi/10.1145/3580507.3597683
-  pdf: https://www.dropbox.com/scl/fi/lntfvy4lbxllvf3lniuku/product-line-design.pdf?rlkey=5j8zgka6r45r1c86lfg56ia5z&e=1&dl=0
+  pdf: https://www.dropbox.com/scl/fi/lntfvy4lbxllvf3lniuku/product-line-design.pdf?rlkey=5j8zgka6r45r1c86lfg56ia5z&raw=1
   slides:
-    - /files/slides/mr-toic-12_11_22.pdf
+    - /files/slides/mr-toic-12.11.22.pdf
   bib: |
     @article{doval2026purchase,
       author  = {Doval, Laura and Skreta, Vasiliki},
@@ -527,8 +519,8 @@
   journal: Mathematics of Operations Research
   journal_url: https://doi.org/10.1287/moor.2022.1346
   detail: 49, 2024, 78–106
-  pdf: https://www.dropbox.com/scl/fi/swwdtnkd12g0awj20cdrl/constrained-information-design.pdf?rlkey=r8zoztxfh7efdn0twz6xi4wju&e=1&dl=0
-  supplement: https://www.dropbox.com/scl/fi/2ijq77rmy74qd9j4s1gsh/cid-supplement.pdf?rlkey=mt4joecvqkfvlxre8subryzoy&e=1&dl=0
+  pdf: https://www.dropbox.com/scl/fi/swwdtnkd12g0awj20cdrl/constrained-information-design.pdf?rlkey=r8zoztxfh7efdn0twz6xi4wju&raw=1
+  supplement: https://www.dropbox.com/scl/fi/2ijq77rmy74qd9j4s1gsh/cid-supplement.pdf?rlkey=mt4joecvqkfvlxre8subryzoy&raw=1
   bib: |
     @article{doval2024constrained,
       author  = {Doval, Laura and Skreta, Vasiliki},
@@ -562,10 +554,10 @@
   journal_url: https://doi.org/10.3982/ECTA16846
   detail: 90, 2022, 1463–1500
   prize: Arrow Prize, Econometric Society
-  pdf: https://www.dropbox.com/scl/fi/50i0zxxi39czi1zbe55w4/rplc-round-2.pdf?rlkey=e5utdfqeb5585vtvg6j3bwz6x&e=1&dl=0
-  supplement: https://www.dropbox.com/scl/fi/npc0e0dpvtp4lgmrhmp78/rplc-online-appendix.pdf?rlkey=mxj3wk459nrhuovrwc7rl95kc&e=1&dl=0
+  pdf: https://www.dropbox.com/scl/fi/50i0zxxi39czi1zbe55w4/rplc-round-2.pdf?rlkey=e5utdfqeb5585vtvg6j3bwz6x&raw=1
+  supplement: https://www.dropbox.com/scl/fi/npc0e0dpvtp4lgmrhmp78/rplc-online-appendix.pdf?rlkey=mxj3wk459nrhuovrwc7rl95kc&raw=1
   slides:
-    - /files/slides/rplc-gerzensee-2_0.pdf
+    - /files/slides/rplc-gerzensee-2.0.pdf
   bib: |
     @article{doval2022mechanism,
       author  = {Doval, Laura and Skreta, Vasiliki},
@@ -635,11 +627,11 @@
   journal: Econometrica
   journal_url: https://doi.org/10.3982/ECTA17260
   detail: 88, 2020, 2575–2608
-  pdf: https://www.dropbox.com/scl/fi/43qqihn27ag259wjmh4cy/sequential-information-design.pdf?rlkey=qdxmverd3nw2k180arpkkweqs&dl=0
-  supplement: https://www.dropbox.com/scl/fi/zc5l7jmj1ejqqrq5gpzy2/sidam.pdf?rlkey=ifq451t9fx97i0bc29reg64yl&e=1&dl=0
+  pdf: https://www.dropbox.com/scl/fi/43qqihn27ag259wjmh4cy/sequential-information-design.pdf?rlkey=qdxmverd3nw2k180arpkkweqs&raw=1
+  supplement: https://www.dropbox.com/scl/fi/zc5l7jmj1ejqqrq5gpzy2/sidam.pdf?rlkey=ifq451t9fx97i0bc29reg64yl&raw=1
   slides:
-    - /files/slides/sidparisworkshop.pdf
-    - /files/slides/sidcontributiongame.pdf
+    - /files/slides/sid-paris-workshop.pdf
+    - /files/slides/sid-contribution-game.pdf
   bib: |
     @article{doval2020sequential,
       author  = {Doval, Laura and Ely, Jeffrey C.},
@@ -666,8 +658,8 @@
   journal: Journal of Economic Theory
   journal_url: https://www.sciencedirect.com/science/article/pii/S0022053118300073
   detail: 175, 2018, 127–158
-  pdf: https://www.dropbox.com/scl/fi/ps91ulkkf5z5bmr9nd9sd/pb_site.pdf?rlkey=824j0wtzw22wy7pgvm3y3lbm1&e=1&dl=0
-  supplement: https://www.dropbox.com/scl/fi/z6o1hkmp729iz6d0gpddc/PB_supp_rev2.pdf?rlkey=ipljwu3cjpxna4ar3qkd7kp0s&e=1&dl=0
+  pdf: https://www.dropbox.com/scl/fi/ps91ulkkf5z5bmr9nd9sd/pb_site.pdf?rlkey=824j0wtzw22wy7pgvm3y3lbm1&raw=1
+  supplement: https://www.dropbox.com/scl/fi/z6o1hkmp729iz6d0gpddc/PB_supp_rev2.pdf?rlkey=ipljwu3cjpxna4ar3qkd7kp0s&raw=1
   slides:
     - /files/slides/pb_slides_cmi.pdf
   bib: |
@@ -701,7 +693,7 @@
   journal: Handbook of the Economics of Matching
   journal_url: https://www.sciencedirect.com/science/chapter/handbook/abs/pii/S294983762500006X
   detail: vol. 2, 2025
-  pdf: /files/papers/chapter05_31_25.pdf
+  pdf: /files/papers/chapter-05.31.25.pdf
   abstract: >
     This chapter surveys the literature on dynamic matching markets, both its
     study of specific market institutions and the allocations they can implement,
@@ -727,8 +719,8 @@
   coauthors: [smolin]
   journal: ACM SIGecom Exchanges
   detail: 22, 2025, 56–65
-  journal_url: https://sigecom.org/exchanges/volume_22/2/issue.pdf#page=58
-  pdf: https://sigecom.org/exchanges/volume_22/2/issue.pdf#page=58
+  journal_url: https://sigecom.org/exchanges/volume_22/2/DOVAL.pdf
+  pdf: https://sigecom.org/exchanges/volume_22/2/DOVAL.pdf
   bib: |
     @article{doval2025welfare,
       author  = {Doval, Laura and Smolin, Alex},

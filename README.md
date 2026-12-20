@@ -3,9 +3,19 @@
 A plain Jekyll site. GitHub Pages builds it on push — there is nothing to
 install and no build command to run.
 
+## Pages
+
+- `index.html` — the front page: name, position, CV/Scholar/Email, then the
+  research list with filters.
+- `teaching.html` — courses and syllabi.
+- `about.html` — the bio and the photo with Pancho (`img/laura-and-pancho.jpg`).
+- `cv.html` — the CV page, reached from the CV button (not in the menu).
+- `research.html` — only sends the old `/research/` address to the front page.
+- `coldcall.html` — the cold-call tool; unlisted.
+
 ## Adding or editing a paper
 
-Everything on the Research page comes from `_data/papers.yml`. One block per
+Everything in the research list on the front page comes from `_data/papers.yml`. One block per
 paper. Copy an existing block, change the fields, commit. The filter counts,
 the group it lands in, the buttons and the abstract toggle all follow from the
 data — no HTML to touch.
@@ -20,17 +30,25 @@ in one place.
 Courses come from `_data/teaching.yml`. Your email, CV path and Scholar link
 come from `_config.yml`.
 
+The CV page (`/cv/`) takes positions, editorial roles, honors and talks from
+`_data/cv.yml`. Its download button opens the Dropbox CV set as `cv` in
+`_config.yml`.
+
 ## Files to drop in
 
 Sixteen PDFs, under the names you already use. No renaming — just copy them in.
 
 - `files/syllabi/` — `syllabus.pdf`, `ss205a_syllabus.pdf`, `ss211a.pdf`,
-  `ec131syllabus.pdf`
-- `files/papers/` — `vpvot07_22_25.pdf`, `vot02_21_24.pdf`,
-  `pwrevisionfinal.pdf`, `chapter05_31_25.pdf`
+  `ec131-syllabus.pdf`
+- `files/papers/` — `vp-vot-07.22.25.pdf`, `vot-02.21.24.pdf`,
+  `pw-revision-final.pdf`, `chapter-05.31.25.pdf`
 - `files/slides/` — `cmd-slides-ucsb.pdf`, `dsm-slides.pdf`, `ip-slides.pdf`,
-  `mr-toic-12_11_22.pdf`, `rplc-gerzensee-2_0.pdf`, `pb_slides_cmi.pdf`,
-  `sidparisworkshop.pdf`, `sidcontributiongame.pdf`
+  `mr-toic-12.11.22.pdf`, `rplc-gerzensee-2.0.pdf`, `pb_slides_cmi.pdf`,
+  `sid-paris-workshop.pdf`, `sid-contribution-game.pdf`
+
+Dropbox links end in `raw=1` rather than `dl=0`, so the PDF opens directly in
+the browser instead of on Dropbox's preview page. When you paste a new Dropbox
+link, change the `dl=0` at the end to `raw=1`.
 
 The photo is already in place at `img/laura-doval.jpg`, and the social preview
 card at `img/og.png`. The CV, Google Scholar link, and most paper PDFs point at

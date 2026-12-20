@@ -1,12 +1,24 @@
 ---
 layout: default
-nav: home
-title: Home
+nav: research
+title: Research
 permalink: /
+description: >-
+  Laura Doval is the Chong Khoon Lin Professor of Business in the Economics
+  Division at Columbia Business School. Working papers, publications, and slides
+  on mechanism design, information design, and market design.
+groups:
+  - key: wp
+    label: Working papers
+  - key: pub
+    label: Publications
+  - key: ch
+    label: Chapters and invited pieces
 ---
 
-<section class="view">
-  <div class="hero">
+
+<section class="view" id="v-research">
+  <div class="lhead">
     <div>
       <h1>Laura Doval</h1>
       {% if site.roles %}
@@ -15,49 +27,90 @@ permalink: /
       </div>
       {% endif %}
       <div class="rule-y"></div>
-      <div class="bio">
-        <p>I am a microeconomic theorist working in game theory, mechanism design, and market design.</p>
-        <p>I am an affiliated faculty member of the Economics Department at Columbia University and a Research Affiliate at CEPR. I serve as an Associate Editor at <em>Theoretical Economics</em> and the <em>Journal of the European Economic Association</em>, and as Coeditor at <em>Economic Theory</em>. I received my Ph.D. from Northwestern in 2016.</p>
-      </div>
       <div class="hlinks">
-        {% if site.cv %}<a class="btn" href="{{ site.cv }}">CV (PDF)</a>{% endif %}
+        <a class="btn" href="{{ '/cv/' | relative_url }}">CV</a>
         {% if site.scholar %}<a class="btn" href="{{ site.scholar }}">Google Scholar</a>{% endif %}
         <a class="btn" href="mailto:{{ site.email }}">Email</a>
       </div>
     </div>
-    <div><img class="photo" src="{{ '/img/laura-doval.jpg' | relative_url }}" alt="Laura Doval"></div>
-  </div>
-
-  <div class="home-lower">
-    <div>
-      <div class="slabel">Recent work</div>
-      {% assign featured = site.data.papers | where: "featured", true %}
-      {% for p in featured limit: 3 %}
-      <div class="recent-item">
-        <a class="recent-title" href="{{ '/research/' | relative_url }}">{{ p.title }}</a>
-        <div class="recent-meta">
-          {%- if p.coauthors and p.coauthors.size > 0 -%}
-            with
-            {%- for key in p.coauthors -%}
-              {%- assign person = site.data.people[key] -%}
-              {%- if forloop.first == false -%}
-                {%- if forloop.last %} and {% else %}, {% endif -%}
-              {%- else -%}{{ " " }}{%- endif -%}
-              {{- person.name | default: key -}}
-            {%- endfor -%}
-            {{ " " }}&middot;{{ " " }}
-          {%- endif -%}
-          {%- if p.short_venue -%}
-            {{ p.short_venue }}
-          {%- elsif p.journal -%}
-            <em>{{ p.journal }}</em>{% if p.detail %}, {{ p.detail }}{% endif %}
-          {%- else -%}
-            {{ p.venue }}
-          {%- endif -%}
-        </div>
-      </div>
-      {% endfor %}
-      <div class="more"><a href="{{ '/research/' | relative_url }}">All research &rarr;</a></div>
+    <div class="filters">
+      <button class="fbtn active" data-f="all">All</button>
+      <button class="fbtn" data-f="market">Market Design/IO</button>
+      <button class="fbtn" data-f="mech">Mechanism Design</button>
+      <button class="fbtn" data-f="info">Information Design</button>
     </div>
   </div>
+
+  {% for g in page.groups %}
+  <section class="group" data-g="{{ g.key }}">
+    <h2 class="glabel">{{ g.label }}</h2>
+    <div class="gitems">
+      {% assign entries = site.data.papers | where: "group", g.key %}
+      {% for p in entries %}{% include paper.html p=p %}{% endfor %}
+    </div>
+  </section>
+  {% endfor %}
 </section>
+
+<script>
+(function(){
+  document.querySelectorAll('#v-research .ptoggle').forEach(function(btn){
+    var panel = btn.parentElement.querySelector('.abs');
+    if (!panel) return;
+    btn.setAttribute('aria-expanded','false');
+    btn.addEventListener('click', function(){
+      var open = panel.classList.toggle('open');
+      btn.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  document.querySelectorAll('#v-research .bibtoggle').forEach(function(btn){
+    var panel = btn.closest('.pbody').querySelector('.bibwrap');
+    if (!panel) return;
+    btn.setAttribute('aria-expanded','false');
+    btn.addEventListener('click', function(){
+      var open = panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  document.querySelectorAll('#v-research .bibcopy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pre = btn.parentElement.querySelector('pre');
+      if (!pre) return;
+      var done = function(){
+        btn.textContent = 'Copied';
+        btn.classList.add('done');
+        setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pre.textContent).then(done, function(){});
+      } else {
+        var r = document.createRange(); r.selectNodeContents(pre);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        try { document.execCommand('copy'); done(); } catch(e){}
+      }
+    });
+  });
+
+  function syncGroups(){
+    document.querySelectorAll('#v-research .group').forEach(function(g){
+      var vis = g.querySelectorAll('.paper:not(.hide)').length;
+      g.classList.toggle('hide', vis === 0);
+    });
+  }
+  document.querySelectorAll('.fbtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.fbtn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.dataset.f;
+      document.querySelectorAll('#v-research .paper').forEach(function(p){
+        p.classList.toggle('hide', f !== 'all' && !(p.dataset.t || '').split(' ').includes(f));
+      });
+      syncGroups();
+    });
+  });
+  syncGroups();
+})();
+</script>

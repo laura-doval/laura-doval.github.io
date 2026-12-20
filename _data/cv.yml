@@ -1,0 +1,90 @@
+# Content of the CV page (/cv/). Edit a line here and the page updates.
+#
+# Each section has a label and a list of items. Each item has:
+#   when: the dates shown on the left (keep the en dash – for ranges)
+#   what: the text shown on the right (<em>…</em> for italics)
+#
+# Papers are not on the CV page; they are on the Research page and in the PDF.
+
+sections:
+  - label: Education
+    items:
+      - when: "2016"
+        what: "Ph.D. and M.A. in Economics, Northwestern University"
+      - when: "2010"
+        what: "B.A. (with honors) and M.A. in Economics, Universidad Torcuato Di Tella"
+
+  - label: Academic positions
+    items:
+      - when: "2024–"
+        what: "Chong Khoon Lin Professor of Business, Columbia Business School"
+      - when: "2025–26"
+        what: "Milgrom-Wilson Visiting Professor of Economics, Stanford University"
+      - when: "Fall 2023"
+        what: "Visiting Scholar, Massachusetts Institute of Technology"
+      - when: "2022–24"
+        what: "Daniel W. Stanton Associate Professor of Business, Columbia Business School"
+      - when: "2020–22"
+        what: "Assistant Professor of Business, Columbia Business School"
+      - when: "2017–20"
+        what: "Assistant Professor of Economics, California Institute of Technology"
+      - when: "2016–17"
+        what: "Postdoctoral Associate, Cowles Foundation, Yale University"
+
+  - label: Affiliations
+    items:
+      - when: "2026–"
+        what: "Affiliated Faculty Member, Economics Department, Columbia University"
+      - when: "2021–"
+        what: "Research Affiliate, Organizational Economics, Centre for Economic Policy Research"
+
+  - label: Editorial positions
+    items:
+      - when: "2027–"
+        what: "Coeditor, <em>American Economic Journal: Microeconomics</em>"
+      - when: "2024–"
+        what: "Coeditor, <em>Economic Theory</em>"
+      - when: "2022–26"
+        what: "Associate Editor, <em>Theoretical Economics</em>"
+      - when: "2022–26"
+        what: "Associate Editor, <em>Journal of the European Economic Association</em>"
+      - when: "2022–24"
+        what: "Editorial Board Member, <em>Economic Theory</em> and <em>Economic Theory Bulletin</em>"
+      - when: "2024"
+        what: "Track Chair, ACM Conference on Economics and Computation"
+      - when: "2022–23"
+        what: "Area Chair, ACM Conference on Economics and Computation"
+
+  - label: Honors and grants
+    items:
+      - when: "2025"
+        what: "Elected to the Game Theory Society Council"
+      - when: "2024"
+        what: "Best Paper Prize, <em>Theoretical Economics</em>"
+      - when: "2024"
+        what: "Inaugural Arrow Prize, Econometric Society"
+      - when: "2024–26"
+        what: "Sloan Research Fellowship"
+      - when: "2021"
+        what: "Economic Theory Fellow, Society for the Advancement of Economic Theory"
+      - when: "2019–22"
+        what: "NSF Grant SES-1851744, Sequentially Optimal Mechanism Design"
+      - when: "2019–20"
+        what: "NBER/DOT Grant, Economics of Transportation in the 21st Century"
+      - when: "2019"
+        what: "Junior Research Fellow, Online and Matching-Based Market Design, Simons Institute"
+      - when: "2018, 2019"
+        what: "Excellence in Refereeing Award, <em>American Economic Review</em> (2018), <em>Review of Economic Studies</em> (2019)"
+
+  - label: Invited lectures
+    items:
+      - when: "2026"
+        what: "Graduate Women in Economic Theory Conference, Yale University (keynote)"
+      - when: "2024"
+        what: "McKenzie Lecture, Society for the Advancement of Economic Theory"
+      - when: "2024"
+        what: "EARIE (invited speaker)"
+      - when: "2023"
+        what: "Stony Brook International Conference on Game Theory (plenary)"
+      - when: "2023"
+        what: "LACEA/LAMES (semi-plenary)"

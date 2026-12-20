@@ -1,0 +1,31 @@
+---
+layout: default
+nav: cv
+title: CV
+permalink: /cv/
+description: >-
+  Curriculum vitae of Laura Doval, Columbia Business School.
+---
+
+{%- comment -%}
+  The CV page. Every section comes from _data/cv.yml.
+  The download button uses `cv` in _config.yml.
+{%- endcomment -%}
+
+<section class="view" id="v-cv">
+  <div class="rhead">
+    <h2>Curriculum Vitae</h2>
+    {% if site.cv %}<a class="btn" href="{{ site.cv }}">Download full CV (PDF)</a>{% endif %}
+  </div>
+
+  {% for s in site.data.cv.sections %}
+  <section class="group cv">
+    <h2 class="glabel">{{ s.label }}</h2>
+    <div class="gitems">
+      {% for it in s.items %}
+      <div class="cvrow"><div class="cvwhen">{{ it.when }}</div><div class="cvwhat">{{ it.what }}</div></div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</section>

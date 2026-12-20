@@ -65,29 +65,29 @@ a:hover{color:var(--blue); text-decoration-color:var(--blue)}
   font-weight:600; margin:0 0 22px; display:flex; align-items:center; gap:14px}
 .slabel::after{content:""; height:1px; background:var(--rule); flex:1}
 
-/* home */
-.hero{display:grid; grid-template-columns:1fr 232px; gap:56px; align-items:start}
-.hero h1{font-family:var(--serif); font-weight:400; font-size:45px; line-height:1.1;
-  color:var(--ink); margin:0 0 11px; letter-spacing:-.012em}
+/* front page: name, position and links above the research list */
+.lhead{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap;
+  gap:24px; margin-bottom:34px}
+.lhead h1{font-family:var(--serif); font-weight:400; font-size:42px; line-height:1.1;
+  color:var(--ink); margin:0 0 10px; letter-spacing:-.012em}
 .roles{font-size:14.5px; line-height:1.55; color:var(--mute); letter-spacing:.005em}
-.rule-y{width:44px; height:3px; background:var(--red); margin:19px 0 24px}
-.bio p{margin:0 0 15px; max-width:60ch}
+.rule-y{width:40px; height:3px; background:var(--red); margin:16px 0 18px}
+
+/* about: bio on the left, photo on the right */
+.agrid{display:grid; grid-template-columns:minmax(0,600px) minmax(0,1fr); column-gap:56px;
+  align-items:start}
+.aphoto{display:block; width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:3px;
+  background:var(--gray)}
+.bio p{margin:0 0 15px; max-width:64ch}
 .bio p:last-child{margin-bottom:0}
-.photo{width:100%; aspect-ratio:4/5; border-radius:3px; background:var(--gray);
-  object-fit:cover; display:block}
-.hlinks{display:flex; flex-wrap:wrap; gap:9px; margin-top:26px}
+.bio a{color:inherit; text-decoration-color:#cbc7bf}
+.bio a:hover{color:var(--blue); text-decoration-color:var(--blue)}
+.hlinks{display:flex; flex-wrap:wrap; gap:6px}
+.hlinks .btn{padding:5px 10px; font-size:12px}
 .btn{display:inline-block; background:none; color:var(--btn-fg);
   border:1px solid var(--btn-border); border-radius:4px; text-decoration:none;
   padding:5px 13px; font-family:var(--sans); font-size:12.5px; letter-spacing:.035em; cursor:pointer}
 .btn:hover{background:var(--btn-hover-bg); border-color:#BFD4DD; color:var(--blue); text-decoration:none}
-.home-lower{display:grid; grid-template-columns:1fr; gap:56px; margin-top:70px}
-.recent-item{padding:13px 0; border-bottom:1px solid var(--rule)}
-.recent-item:first-of-type{border-top:1px solid var(--rule)}
-.recent-title{font-family:var(--serif); font-size:18px; color:var(--ink); line-height:1.32;
-  text-decoration:none}
-.recent-title:hover{color:var(--blue); text-decoration:none}
-.recent-meta{font-size:13px; color:var(--mute); margin-top:3px}
-.more{margin-top:20px; font-size:13.5px; letter-spacing:.03em}
 
 /* research */
 .rhead{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap;
@@ -148,19 +148,26 @@ a:hover{color:var(--blue); text-decoration-color:var(--blue)}
 .bibcopy:hover{color:var(--blue)}
 .bibcopy.done{color:var(--red)}
 
+/* cv page: same left-margin labels as research; dates in a narrow column */
+.group.cv{margin-bottom:44px}
+.cvrow{display:grid; grid-template-columns:92px 1fr; column-gap:22px; padding:4px 0;
+  font-size:14.5px; line-height:1.55}
+.cvwhen{color:var(--mute); font-size:13.5px; white-space:nowrap; font-variant-numeric:tabular-nums}
+.cvwhat{color:var(--darkgray)}
+
 /* teaching */
 #v-teaching .ptitle a{color:var(--ink); text-decoration:none}
 #v-teaching .ptitle a:hover{color:var(--blue)}
 
 @media (max-width:780px){
-  .hero{grid-template-columns:1fr; gap:34px}
-  .photo{max-width:210px}
-  .hero h1{font-size:36px}
+  .lhead h1{font-size:34px}
+  .agrid{grid-template-columns:1fr; row-gap:28px}
   .nav-in{flex-direction:column; align-items:flex-start; gap:14px}
   .nav-links{gap:24px}
   .view{padding:44px 0 80px}
   .ptitle{font-size:18px}
   .group{grid-template-columns:1fr; column-gap:0; padding-top:12px}
   .glabel{position:static; margin-bottom:10px}
+  .cvrow{grid-template-columns:74px 1fr; column-gap:14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
