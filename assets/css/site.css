@@ -78,6 +78,10 @@ a:hover{color:var(--blue); text-decoration-color:var(--blue)}
   align-items:start}
 .aphoto{display:block; width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:3px;
   background:var(--gray)}
+.afig{margin:0}
+.afig figcaption{margin-top:9px; font-size:12.5px; color:var(--mute); letter-spacing:.01em}
+.afig figcaption a{color:inherit; text-decoration-color:#cbc7bf}
+.afig figcaption a:hover{color:var(--blue); text-decoration-color:var(--blue)}
 .bio p{margin:0 0 15px; max-width:64ch}
 .bio p:last-child{margin-bottom:0}
 .bio a{color:inherit; text-decoration-color:#cbc7bf}
